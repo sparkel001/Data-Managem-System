@@ -1,0 +1,6 @@
+-r requirements-runtime.txt
+# Offline HTML processing
+lxml==6.2.1
+# API, offline validation and PostgreSQL tests (no browser required)
+httpx==0.29.0
+pytest==9.2.0

@@ -1,0 +1,12 @@
+{
+  "requests": [
+    {
+      "kind": "index",
+      "file": "index.html",
+      "status": 200,
+      "at": "2026-01-01T00:00:00+00:00",
+      "url": "https://movie.douban.com/top250",
+      "sha256": "18daa1ab523ce6e28d82bfac7d17af27a90c10b35b25dab957b3440e6f2fc661"
+    }
+  ]
+}

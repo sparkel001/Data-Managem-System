@@ -1,0 +1,18 @@
+instant OK
+date OK
+year OK
+range OK
+unknown OK
+instant expected 23514
+date expected 23514
+year expected 23514
+range expected 23514
+range expected 23514
+wrong expected 23514
+unknown expected 23514
+date expected 23514
+(250,)
+rollback verified ('instant', datetime.datetime(2026, 12, 12, 13, 13, 36, 485232, tzinfo=zoneinfo.ZoneInfo(key='Asia/Shanghai')))
+['-- New Douban · PostgreSQL 查询设计。每条 PREPARE 定义一项只读查询。', 'PREPARE nd_search (text, integer, integer) AS', 'PREPARE nd_tag (bigint, integer, integer) AS', 'PREPARE nd_any_tags (bigint[], integer, integer) AS', 'PREPARE nd_all_tags (bigint[], integer, integer) AS', 'PREPARE nd_detail (bigint) AS', 'PREPARE nd_stats (bigint) AS', 'PREPARE nd_ranking (integer, integer) AS', 'PREPARE nd_reviews (bigint, integer, integer) AS', 'PREPARE nd_my_ratings (bigint, integer, integer) AS', 'PREPARE nd_my_status (bigint, text, integer, integer) AS', 'PREPARE nd_lists (bigint, integer, integer) AS', 'PREPARE nd_following (bigint, integer, integer) AS', 'PREPARE nd_fans (bigint, integer, integer) AS', 'PREPARE nd_activity (bigint, integer, integer) AS', 'PREPARE nd_external (bigint, integer, integer) AS']
+15 prepared; detail instant and date OK
+catalog {'columns': 68, 'keys': 58, 'indexes': 15, 'triggers': 5, 'views': 3}

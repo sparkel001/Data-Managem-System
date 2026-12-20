@@ -1,0 +1,14 @@
+{
+  "sha256": {
+    "conflicts.json": "98843f587e5fab6b510f70d4fe9686cf4d4068dea68463be84a8ce038b321173",
+    "crawler_20260514_17.log": "d5219f2ff72f2741dab63be8f64fa937614d520d01d27d9d8f9d820f9dfba329",
+    "credits.json": "edbf75a416f57da252afe8a6f2b75a8212296901fccaef0dabc2537c3b382da3",
+    "movies.json": "fb65605ddd5a53dca7838c1941679ac02cccfe907235c323df605d515812056c",
+    "posters.json": "cb60649f30b9ba84a9211a7e0248caf6e5cf3ba092b8429a72bdf626fe440cfd",
+    "provenance.json": "f44e2fec18bd8e554c7adeb13bb30fb39771731a82a989c17f5831c6b5f5ec49",
+    "quality.json": "d6015a4b86f11bfc12f8a343b890fc02a0e23000e1524537d031aafcb06cce3c",
+    "research.json": "256f556a62508bdd2751ed3205fc717ae9d41f2bf2956052db432afd4cf8178f",
+    "reviews.json": "99f6380405e8b528f6dec6119835447a92196f8280f0a614a8b3ada201e891d2",
+    "years.json": "5311b47812f4ea44cd1dd940a44e680bd51b65c667a2b4fab2d96c1f2389ee37"
+  }
+}

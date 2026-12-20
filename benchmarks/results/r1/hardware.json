@@ -1,0 +1,20 @@
+{
+  "captured_at": "2026-12-13T11:24:14.8546148+08:00",
+  "os": {
+    "Caption": "Microsoft Windows 11 家庭版 中文版",
+    "Version": "10.0.26300"
+  },
+  "cpu": {
+    "Name": "AMD Ryzen 7 H 260 w/ Radeon 780M Graphics",
+    "NumberOfCores": 8,
+    "NumberOfLogicalProcessors": 16
+  },
+  "physical_bytes": 33602625536,
+  "data_drive": "D:",
+  "disk_number": 0,
+  "physical_disk": {
+    "DeviceID": "0",
+    "FriendlyName": "KBG60ZNV1T02 KIOXIA",
+    "MediaType": 4
+  }
+}

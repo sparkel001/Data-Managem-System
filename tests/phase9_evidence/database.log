@@ -1,0 +1,276 @@
+Output format is unaligned.
+Pager usage is off.
+BEGIN
+SET
+SET
+SET
+DO
+CATALOG
+{"tables" : {"tags": {"id": "bigint", "name": "text"}, "lists": {"id": "bigint", "title": "text", "user_id": "bigint", "created_at": "timestamp with time zone", "description": "text"}, "users": {"id": "bigint", "nickname": "text", "username": "text", "created_at": "timestamp with time zone", "password_hash": "text"}, "movies": {"id": "bigint", "title": "text", "synopsis": "text", "source_id": "text", "poster_url": "text", "release_year": "integer", "original_title": "text"}, "people": {"id": "bigint", "name": "text", "source_person_id": "text"}, "follows": {"created_at": "timestamp with time zone", "followee_id": "bigint", "follower_id": "bigint"}, "ratings": {"stars": "smallint", "user_id": "bigint", "movie_id": "bigint", "created_at": "timestamp with time zone", "updated_at": "timestamp with time zone"}, "reviews": {"id": "bigint", "content": "text", "user_id": "bigint", "movie_id": "bigint", "created_at": "timestamp with time zone", "updated_at": "timestamp with time zone"}, "list_items": {"list_id": "bigint", "added_at": "timestamp with time zone", "movie_id": "bigint", "recommendation": "text"}, "movie_tags": {"tag_id": "bigint", "movie_id": "bigint"}, "review_likes": {"user_id": "bigint", "review_id": "bigint", "created_at": "timestamp with time zone"}, "movie_credits": {"movie_id": "bigint", "person_id": "bigint", "credit_role": "text", "billing_order": "integer"}, "external_reviews": {"id": "bigint", "content": "text", "movie_id": "bigint", "source_url": "text", "author_name": "text", "published_at": "timestamp with time zone", "source_review_id": "text"}, "user_movie_status": {"status": "text", "user_id": "bigint", "movie_id": "bigint", "updated_at": "timestamp with time zone"}, "source_movie_stats": {"movie_id": "bigint", "vote_count": "bigint", "capture_end": "date", "captured_at": "timestamp with time zone", "capture_date": "date", "capture_year": "integer", "source_score": "numeric(4,2)", "capture_precision": "text"}}, "constraints" : [["source_movie_stats", "c", "ck_snapshot_precision", "CHECK ((((captured_at IS NULL) OR isfinite(captured_at)) AND ((capture_date IS NULL) OR ((capture_date >= '0001-01-01'::date) AND (capture_date <= '9999-12-31'::date))) AND ((capture_end IS NULL) OR ((capture_end >= '0001-01-01'::date) AND (capture_end <= '9999-12-31'::date))) AND\nCASE capture_precision\n    WHEN 'instant'::text THEN ((captured_at IS NOT NULL) AND (num_nonnulls(capture_date, capture_end, capture_year) = 0))\n    WHEN 'date'::text THEN ((capture_date IS NOT NULL) AND (num_nonnulls(captured_at, capture_end, capture_year) = 0))\n    WHEN 'year'::text THEN ((capture_year IS NOT NULL) AND ((capture_year >= 1) AND (capture_year <= 9999)) AND (num_nonnulls(captured_at, capture_date, capture_end) = 0))\n    WHEN 'range'::text THEN ((captured_at IS NULL) AND (capture_year IS NULL) AND (capture_date IS NOT NULL) AND (capture_end IS NOT NULL) AND (capture_end > capture_date))\n    WHEN 'unknown'::text THEN (num_nonnulls(captured_at, capture_date, capture_end, capture_year) = 0)\n    ELSE false\nEND))"], ["external_reviews", "c", "external_reviews_content_check", "CHECK ((content ~ '[^[:space:]]'::text))"], ["external_reviews", "f", "external_reviews_movie_id_fkey", "FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE"], ["external_reviews", "p", "external_reviews_pkey", "PRIMARY KEY (id)"], ["external_reviews", "u", "external_reviews_source_review_id_key", "UNIQUE (source_review_id)"], ["follows", "c", "follows_check", "CHECK ((follower_id <> followee_id))"], ["follows", "f", "follows_followee_id_fkey", "FOREIGN KEY (followee_id) REFERENCES users(id) ON DELETE CASCADE"], ["follows", "f", "follows_follower_id_fkey", "FOREIGN KEY (follower_id) REFERENCES users(id) ON DELETE CASCADE"], ["follows", "p", "follows_pkey", "PRIMARY KEY (follower_id, followee_id)"], ["list_items", "f", "list_items_list_id_fkey", "FOREIGN KEY (list_id) REFERENCES lists(id) ON DELETE CASCADE"], ["list_items", "f", "list_items_movie_id_fkey", "FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE"], ["list_items", "p", "list_items_pkey", "PRIMARY KEY (list_id, movie_id)"], ["lists", "p", "lists_pkey", "PRIMARY KEY (id)"], ["lists", "c", "lists_title_check", "CHECK ((title ~ '[^[:space:]]'::text))"], ["lists", "f", "lists_user_id_fkey", "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"], ["movie_credits", "c", "movie_credits_billing_order_check", "CHECK ((billing_order > 0))"], ["movie_credits", "c", "movie_credits_credit_role_check", "CHECK ((credit_role = ANY (ARRAY['director'::text, 'actor'::text])))"], ["movie_credits", "f", "movie_credits_movie_id_fkey", "FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE"], ["movie_credits", "f", "movie_credits_person_id_fkey", "FOREIGN KEY (person_id) REFERENCES people(id) ON DELETE RESTRICT"], ["movie_credits", "p", "movie_credits_pkey", "PRIMARY KEY (movie_id, person_id, credit_role)"], ["movie_tags", "f", "movie_tags_movie_id_fkey", "FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE"], ["movie_tags", "p", "movie_tags_pkey", "PRIMARY KEY (movie_id, tag_id)"], ["movie_tags", "f", "movie_tags_tag_id_fkey", "FOREIGN KEY (tag_id) REFERENCES tags(id) ON DELETE RESTRICT"], ["movies", "p", "movies_pkey", "PRIMARY KEY (id)"], ["movies", "c", "movies_release_year_check", "CHECK (((release_year >= 1) AND (release_year <= 9999)))"], ["movies", "u", "movies_source_id_key", "UNIQUE (source_id)"], ["movies", "c", "movies_synopsis_check", "CHECK ((synopsis ~ '[^[:space:]]'::text))"], ["movies", "c", "movies_title_check", "CHECK ((title ~ '[^[:space:]]'::text))"], ["people", "c", "people_name_check", "CHECK ((name ~ '[^[:space:]]'::text))"], ["people", "p", "people_pkey", "PRIMARY KEY (id)"], ["people", "u", "people_source_person_id_key", "UNIQUE (source_person_id)"], ["ratings", "f", "ratings_movie_id_fkey", "FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE"], ["ratings", "p", "ratings_pkey", "PRIMARY KEY (user_id, movie_id)"], ["ratings", "c", "ratings_stars_check", "CHECK (((stars >= 1) AND (stars <= 5)))"], ["ratings", "f", "ratings_user_id_fkey", "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"], ["review_likes", "p", "review_likes_pkey", "PRIMARY KEY (review_id, user_id)"], ["review_likes", "f", "review_likes_review_id_fkey", "FOREIGN KEY (review_id) REFERENCES reviews(id) ON DELETE CASCADE"], ["review_likes", "f", "review_likes_user_id_fkey", "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"], ["reviews", "c", "reviews_content_check", "CHECK ((content ~ '[^[:space:]]'::text))"], ["reviews", "f", "reviews_movie_id_fkey", "FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE"], ["reviews", "p", "reviews_pkey", "PRIMARY KEY (id)"], ["reviews", "f", "reviews_user_id_fkey", "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"], ["source_movie_stats", "c", "source_movie_stats_check", "CHECK (((vote_count > 0) OR (source_score IS NULL)))"], ["source_movie_stats", "f", "source_movie_stats_movie_id_fkey", "FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE"], ["source_movie_stats", "p", "source_movie_stats_pkey", "PRIMARY KEY (movie_id)"], ["source_movie_stats", "c", "source_movie_stats_source_score_check", "CHECK (((source_score >= (0)::numeric) AND (source_score <= (10)::numeric)))"], ["source_movie_stats", "c", "source_movie_stats_vote_count_check", "CHECK ((vote_count >= 0))"], ["tags", "c", "tags_name_check", "CHECK ((name ~ '[^[:space:]]'::text))"], ["tags", "u", "tags_name_key", "UNIQUE (name)"], ["tags", "p", "tags_pkey", "PRIMARY KEY (id)"], ["user_movie_status", "f", "user_movie_status_movie_id_fkey", "FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE"], ["user_movie_status", "p", "user_movie_status_pkey", "PRIMARY KEY (user_id, movie_id)"], ["user_movie_status", "c", "user_movie_status_status_check", "CHECK ((status = ANY (ARRAY['want_to_watch'::text, 'watching'::text, 'watched'::text])))"], ["user_movie_status", "f", "user_movie_status_user_id_fkey", "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"], ["users", "c", "users_nickname_check", "CHECK ((nickname ~ '[^[:space:]]'::text))"], ["users", "c", "users_password_hash_check", "CHECK ((password_hash ~ '[^[:space:]]'::text))"], ["users", "p", "users_pkey", "PRIMARY KEY (id)"], ["users", "c", "users_username_check", "CHECK ((username ~ '^[^[:space:]]+$'::text))"]], "indexes" : [["users_pkey", true, "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)", true], ["movies_pkey", true, "CREATE UNIQUE INDEX movies_pkey ON public.movies USING btree (id)", true], ["movies_source_id_key", true, "CREATE UNIQUE INDEX movies_source_id_key ON public.movies USING btree (source_id)", true], ["people_pkey", true, "CREATE UNIQUE INDEX people_pkey ON public.people USING btree (id)", true], ["people_source_person_id_key", true, "CREATE UNIQUE INDEX people_source_person_id_key ON public.people USING btree (source_person_id)", true], ["movie_credits_pkey", true, "CREATE UNIQUE INDEX movie_credits_pkey ON public.movie_credits USING btree (movie_id, person_id, credit_role)", true], ["tags_pkey", true, "CREATE UNIQUE INDEX tags_pkey ON public.tags USING btree (id)", true], ["tags_name_key", true, "CREATE UNIQUE INDEX tags_name_key ON public.tags USING btree (name)", true], ["movie_tags_pkey", true, "CREATE UNIQUE INDEX movie_tags_pkey ON public.movie_tags USING btree (movie_id, tag_id)", true], ["source_movie_stats_pkey", true, "CREATE UNIQUE INDEX source_movie_stats_pkey ON public.source_movie_stats USING btree (movie_id)", true], ["external_reviews_pkey", true, "CREATE UNIQUE INDEX external_reviews_pkey ON public.external_reviews USING btree (id)", true], ["external_reviews_source_review_id_key", true, "CREATE UNIQUE INDEX external_reviews_source_review_id_key ON public.external_reviews USING btree (source_review_id)", true], ["ratings_pkey", true, "CREATE UNIQUE INDEX ratings_pkey ON public.ratings USING btree (user_id, movie_id)", true], ["reviews_pkey", true, "CREATE UNIQUE INDEX reviews_pkey ON public.reviews USING btree (id)", true], ["user_movie_status_pkey", true, "CREATE UNIQUE INDEX user_movie_status_pkey ON public.user_movie_status USING btree (user_id, movie_id)", true], ["lists_pkey", true, "CREATE UNIQUE INDEX lists_pkey ON public.lists USING btree (id)", true], ["list_items_pkey", true, "CREATE UNIQUE INDEX list_items_pkey ON public.list_items USING btree (list_id, movie_id)", true], ["review_likes_pkey", true, "CREATE UNIQUE INDEX review_likes_pkey ON public.review_likes USING btree (review_id, user_id)", true], ["follows_pkey", true, "CREATE UNIQUE INDEX follows_pkey ON public.follows USING btree (follower_id, followee_id)", true], ["uq_users_username_ci", true, "CREATE UNIQUE INDEX uq_users_username_ci ON public.users USING btree (lower(username))", false], ["ix_movies_title", false, "CREATE INDEX ix_movies_title ON public.movies USING gin (title gin_trgm_ops)", false], ["ix_movie_credits_person_id", false, "CREATE INDEX ix_movie_credits_person_id ON public.movie_credits USING btree (person_id, movie_id)", false], ["ix_movie_tags_tag_id", false, "CREATE INDEX ix_movie_tags_tag_id ON public.movie_tags USING btree (tag_id, movie_id)", false], ["ix_external_reviews_movie_id", false, "CREATE INDEX ix_external_reviews_movie_id ON public.external_reviews USING btree (movie_id, published_at DESC NULLS LAST)", false], ["ix_ratings_movie_id", false, "CREATE INDEX ix_ratings_movie_id ON public.ratings USING btree (movie_id, stars)", false], ["ix_ratings_user_id", false, "CREATE INDEX ix_ratings_user_id ON public.ratings USING btree (user_id, created_at DESC)", false], ["ix_reviews_movie_id", false, "CREATE INDEX ix_reviews_movie_id ON public.reviews USING btree (movie_id, created_at DESC)", false], ["ix_reviews_user_id", false, "CREATE INDEX ix_reviews_user_id ON public.reviews USING btree (user_id, created_at DESC)", false], ["ix_user_movie_status_user_id", false, "CREATE INDEX ix_user_movie_status_user_id ON public.user_movie_status USING btree (user_id, status, updated_at DESC)", false], ["ix_user_movie_status_movie_id", false, "CREATE INDEX ix_user_movie_status_movie_id ON public.user_movie_status USING btree (movie_id)", false], ["ix_lists_user_id", false, "CREATE INDEX ix_lists_user_id ON public.lists USING btree (user_id, created_at DESC)", false], ["ix_list_items_movie_id", false, "CREATE INDEX ix_list_items_movie_id ON public.list_items USING btree (movie_id)", false], ["ix_review_likes_user_id", false, "CREATE INDEX ix_review_likes_user_id ON public.review_likes USING btree (user_id)", false], ["ix_follows_followee_id", false, "CREATE INDEX ix_follows_followee_id ON public.follows USING btree (followee_id)", false]], "triggers" : ["ratings_touch", "review_likes_guard", "reviews_author_guard", "reviews_touch", "status_touch"], "views" : ["v_following_activity", "v_movie_rating_stats", "v_review_like_counts"], "trgm" : "1.6", "baseline" : 0, "server" : "PostgreSQL 14.24, compiled by Visual C++ build 1944, 64-bit", "database" : "new_douban_api_test", "role" : "postgres", "time" : "2026-12-13T09:55:54.825632+00:00"}
+FIXTURES
+INSERT 0 5
+INSERT 0 4
+INSERT 0 1
+INSERT 0 2
+INSERT 0 2
+INSERT 0 5
+INSERT 0 2
+INSERT 0 1
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 3
+CREATE FUNCTION
+CREATE FUNCTION
+TESTS
+{"id": "U01", "pass": true, "actual": 5, "expected": 5}
+{"id": "C01", "sql": "INSERT INTO users(id,username,nickname,password_hash) OVERRIDING SYSTEM VALUE VALUES(-99,'NDV_1211_11','dup','test')", "pass": true, "actual": "23505", "message": "duplicate key value violates unique constraint \"uq_users_username_ci\"", "expected": "23505"}
+{"id": "V00", "pass": true, "actual": [null, 0, 0, 0, 0, 0, 0], "expected": [null, 0, 0, 0, 0, 0, 0]}
+INSERT 0 5
+{"id": "V01", "pass": true, "actual": [3.0000000000000000, 5, 1, 1, 1, 1, 1], "expected": [3, 5, 1, 1, 1, 1, 1]}
+{"id": "C02", "sql": "INSERT INTO ratings(user_id,movie_id,stars) VALUES(-11,-21,4)", "pass": true, "actual": "23505", "message": "duplicate key value violates unique constraint \"ratings_pkey\"", "expected": "23505"}
+{"id": "C03", "sql": "INSERT INTO ratings(user_id,movie_id,stars) VALUES(-11,-23,0)", "pass": true, "actual": "23514", "message": "new row for relation \"ratings\" violates check constraint \"ratings_stars_check\"", "expected": "23514"}
+{"id": "C04", "sql": "INSERT INTO ratings(user_id,movie_id,stars) VALUES(-11,-23,6)", "pass": true, "actual": "23514", "message": "new row for relation \"ratings\" violates check constraint \"ratings_stars_check\"", "expected": "23514"}
+INSERT 0 2
+INSERT 0 1
+{"id": "A01", "pass": true, "actual": [["rating", -22, null, "2020-01-04 00:00:00.000000"], ["review", -21, -52, "2020-01-03 00:00:00.000000"], ["review", -21, -51, "2020-01-02 00:00:00.000000"], ["rating", -21, null, "2020-01-01 00:00:00.000000"], ["rating", -21, null, "2020-01-01 00:00:00.000000"]], "expected": [["rating", -22, null, "2020-01-04 00:00:00.000000"], ["review", -21, -52, "2020-01-03 00:00:00.000000"], ["review", -21, -51, "2020-01-02 00:00:00.000000"], ["rating", -21, null, "2020-01-01 00:00:00.000000"], ["rating", -21, null, "2020-01-01 00:00:00.000000"]]}
+INSERT 0 1
+{"id": "V02", "pass": true, "actual": [3.8000000000000000, 5, 0, 1, 1, 1, 2], "expected": [3.8, 5, 0, 1, 1, 1, 2]}
+UPDATE 1
+{"id": "A02", "pass": true, "actual": [["rating", -22, null, "2020-01-04 00:00:00.000000"], ["review", -21, -52, "2020-01-03 00:00:00.000000"], ["review", -21, -51, "2020-01-02 00:00:00.000000"], ["rating", -21, null, "2020-01-01 00:00:00.000000"], ["rating", -21, null, "2020-01-01 00:00:00.000000"]], "expected": [["rating", -22, null, "2020-01-04 00:00:00.000000"], ["review", -21, -52, "2020-01-03 00:00:00.000000"], ["review", -21, -51, "2020-01-02 00:00:00.000000"], ["rating", -21, null, "2020-01-01 00:00:00.000000"], ["rating", -21, null, "2020-01-01 00:00:00.000000"]]}
+{"id": "A03", "pass": true, "actual": [5, "edited review"], "expected": [5, "edited review"]}
+DELETE 1
+{"id": "V03", "pass": true, "actual": [3.5000000000000000, 4, 0, 1, 1, 1, 1], "expected": [3.5, 4, 0, 1, 1, 1, 1]}
+INSERT 0 1
+{"id": "C05", "sql": "INSERT INTO review_likes(review_id,user_id) VALUES(-51,-12)", "pass": true, "actual": "23505", "message": "duplicate key value violates unique constraint \"review_likes_pkey\"", "expected": "23505"}
+{"id": "C06", "sql": "INSERT INTO review_likes(review_id,user_id) VALUES(-51,-11)", "pass": true, "actual": "23514", "message": "不能给自己的短评点赞", "expected": "23514"}
+{"id": "C07", "sql": "INSERT INTO review_likes(review_id,user_id) VALUES(-9999,-11)", "pass": true, "actual": "23503", "message": "目标短评不存在（review_id=-9999）", "expected": "23503"}
+{"id": "C08", "sql": "INSERT INTO follows(follower_id,followee_id) VALUES(-12,-11)", "pass": true, "actual": "23505", "message": "duplicate key value violates unique constraint \"follows_pkey\"", "expected": "23505"}
+{"id": "C09", "sql": "INSERT INTO follows(follower_id,followee_id) VALUES(-11,-11)", "pass": true, "actual": "23514", "message": "new row for relation \"follows\" violates check constraint \"follows_check\"", "expected": "23514"}
+{"id": "C10", "sql": "INSERT INTO user_movie_status(user_id,movie_id,status) VALUES(-11,-23,'invalid')", "pass": true, "actual": "23514", "message": "new row for relation \"user_movie_status\" violates check constraint \"user_movie_status_status_check\"", "expected": "23514"}
+{"id": "C11", "sql": "INSERT INTO ratings(user_id,movie_id,stars) VALUES(-11,-9999,3)", "pass": true, "actual": "23503", "message": "insert or update on table \"ratings\" violates foreign key constraint \"ratings_movie_id_fkey\"", "expected": "23503"}
+{"id": "C12", "sql": "DELETE FROM people WHERE id=-31", "pass": true, "actual": "23503", "message": "update or delete on table \"people\" violates foreign key constraint \"movie_credits_person_id_fkey\" on table \"movie_credits\"", "expected": "23503"}
+{"id": "C13", "sql": "DELETE FROM tags WHERE id=-41", "pass": true, "actual": "23503", "message": "update or delete on table \"tags\" violates foreign key constraint \"movie_tags_tag_id_fkey\" on table \"movie_tags\"", "expected": "23503"}
+INSERT 0 0
+{"id": "V04", "pass": true, "actual": 1, "expected": 1}
+DELETE 1
+DELETE 0
+{"id": "V05", "pass": true, "actual": 0, "expected": 0}
+SAVEPOINT
+INSERT 0 0
+DELETE 1
+DELETE 0
+{"id": "T01", "pass": true, "actual": 0, "expected": 0}
+ROLLBACK
+SAVEPOINT
+INSERT 0 1
+{"id": "T02", "sql": "INSERT INTO list_items(list_id,movie_id) VALUES(-73,-9999)", "pass": true, "actual": "23503", "message": "insert or update on table \"list_items\" violates foreign key constraint \"list_items_movie_id_fkey\"", "expected": "23503"}
+ROLLBACK
+{"id": "T03", "pass": true, "actual": 0, "expected": 0}
+INSERT 0 3
+PREPARE
+PREPARE
+PREPARE
+PREPARE
+PREPARE
+PREPARE
+PREPARE
+PREPARE
+PREPARE
+PREPARE
+PREPARE
+PREPARE
+PREPARE
+PREPARE
+PREPARE
+PREPARE
+{"id": "Q01S", "pass": true, "actual": ["text", "integer", "integer"], "expected": ["text", "integer", "integer"]}
+SELECT 4
+{"id": "Q01", "pass": true, "actual": [-24, -23, -22, -21], "expected": [-24, -23, -22, -21]}
+SELECT 1
+{"id": "Q01P1", "pass": true, "actual": [-24], "expected": [-24]}
+SELECT 1
+{"id": "Q01P2", "pass": true, "actual": [-23], "expected": [-23]}
+{"id": "Q02S", "pass": true, "actual": ["bigint", "integer", "integer"], "expected": ["bigint", "integer", "integer"]}
+SELECT 3
+{"id": "Q02", "pass": true, "actual": [-23, -22, -21], "expected": [-23, -22, -21]}
+SELECT 1
+{"id": "Q02P1", "pass": true, "actual": [-23], "expected": [-23]}
+SELECT 1
+{"id": "Q02P2", "pass": true, "actual": [-22], "expected": [-22]}
+{"id": "Q03S", "pass": true, "actual": ["bigint[]", "integer", "integer"], "expected": ["bigint[]", "integer", "integer"]}
+SELECT 3
+{"id": "Q03", "pass": true, "actual": [-23, -22, -21], "expected": [-23, -22, -21]}
+SELECT 1
+{"id": "Q03P1", "pass": true, "actual": [-23], "expected": [-23]}
+SELECT 1
+{"id": "Q03P2", "pass": true, "actual": [-22], "expected": [-22]}
+{"id": "Q04S", "pass": true, "actual": ["bigint[]", "integer", "integer"], "expected": ["bigint[]", "integer", "integer"]}
+SELECT 2
+{"id": "Q04", "pass": true, "actual": [-22, -21], "expected": [-22, -21]}
+SELECT 1
+{"id": "Q04P1", "pass": true, "actual": [-22], "expected": [-22]}
+SELECT 1
+{"id": "Q04P2", "pass": true, "actual": [-21], "expected": [-21]}
+{"id": "Q05S", "pass": true, "actual": ["bigint"], "expected": ["bigint"]}
+SELECT 1
+{"id": "Q05", "pass": true, "actual": [[-21, [{"id": -31, "name": "fixture person"}], [{"id": -31, "name": "fixture person"}], ["ndv_tag_a", "ndv_tag_b"], 8.50, 100]], "expected": [[-21, [{"id": -31, "name": "fixture person"}], [{"id": -31, "name": "fixture person"}], ["ndv_tag_a", "ndv_tag_b"], 8.5, 100]]}
+{"id": "Q06S", "pass": true, "actual": ["bigint"], "expected": ["bigint"]}
+SELECT 1
+{"id": "Q06", "pass": true, "actual": [[-21, 3.5000000000000000, 4, 0, 1, 1, 1, 1]], "expected": [[-21, 3.5, 4, 0, 1, 1, 1, 1]]}
+{"id": "Q07S", "pass": true, "actual": ["integer", "integer"], "expected": ["integer", "integer"]}
+SELECT 4
+{"id": "Q07", "pass": true, "actual": [[-21, 3.5000000000000000, 4], [-24, 3.0000000000000000, 2], [-23, 3.0000000000000000, 1], [-22, 3.0000000000000000, 1]], "expected": [[-21, 3.5, 4], [-24, 3, 2], [-23, 3, 1], [-22, 3, 1]]}
+SELECT 1
+{"id": "Q07P1", "pass": true, "actual": [[-21, 3.5000000000000000, 4]], "expected": [[-21, 3.5, 4]]}
+SELECT 1
+{"id": "Q07P2", "pass": true, "actual": [[-24, 3.0000000000000000, 2]], "expected": [[-24, 3, 2]]}
+{"id": "Q08S", "pass": true, "actual": ["bigint", "integer", "integer"], "expected": ["bigint", "integer", "integer"]}
+SELECT 2
+{"id": "Q08", "pass": true, "actual": [[-52, "new review", 0], [-51, "edited review", 0]], "expected": [[-52, "new review", 0], [-51, "edited review", 0]]}
+SELECT 1
+{"id": "Q08P1", "pass": true, "actual": [[-52, "new review", 0]], "expected": [[-52, "new review", 0]]}
+SELECT 1
+{"id": "Q08P2", "pass": true, "actual": [[-51, "edited review", 0]], "expected": [[-51, "edited review", 0]]}
+{"id": "Q09S", "pass": true, "actual": ["bigint", "integer", "integer"], "expected": ["bigint", "integer", "integer"]}
+SELECT 2
+{"id": "Q09", "pass": true, "actual": [[-22, 3], [-21, 5]], "expected": [[-22, 3], [-21, 5]]}
+SELECT 1
+{"id": "Q09P1", "pass": true, "actual": [[-22, 3]], "expected": [[-22, 3]]}
+SELECT 1
+{"id": "Q09P2", "pass": true, "actual": [[-21, 5]], "expected": [[-21, 5]]}
+{"id": "Q10S", "pass": true, "actual": ["bigint", "text", "integer", "integer"], "expected": ["bigint", "text", "integer", "integer"]}
+SELECT 2
+{"id": "Q10", "pass": true, "actual": [-22, -21], "expected": [-22, -21]}
+SELECT 1
+{"id": "Q10P1", "pass": true, "actual": [-22], "expected": [-22]}
+SELECT 1
+{"id": "Q10P2", "pass": true, "actual": [-21], "expected": [-21]}
+{"id": "Q11S", "pass": true, "actual": ["bigint", "integer", "integer"], "expected": ["bigint", "integer", "integer"]}
+SELECT 3
+{"id": "Q11", "pass": true, "actual": [[-72, null], [-71, -22], [-71, -21]], "expected": [[-72, null], [-71, -22], [-71, -21]]}
+SELECT 1
+{"id": "Q11P1", "pass": true, "actual": [[-72, null]], "expected": [[-72, null]]}
+SELECT 2
+{"id": "Q11P2", "pass": true, "actual": [[-71, -22], [-71, -21]], "expected": [[-71, -22], [-71, -21]]}
+{"id": "Q12S", "pass": true, "actual": ["bigint", "integer", "integer"], "expected": ["bigint", "integer", "integer"]}
+SELECT 2
+{"id": "Q12", "pass": true, "actual": [-13, -11], "expected": [-13, -11]}
+SELECT 1
+{"id": "Q12P1", "pass": true, "actual": [-13], "expected": [-13]}
+SELECT 1
+{"id": "Q12P2", "pass": true, "actual": [-11], "expected": [-11]}
+{"id": "Q13S", "pass": true, "actual": ["bigint", "integer", "integer"], "expected": ["bigint", "integer", "integer"]}
+SELECT 2
+{"id": "Q13", "pass": true, "actual": [-13, -12], "expected": [-13, -12]}
+SELECT 1
+{"id": "Q13P1", "pass": true, "actual": [-13], "expected": [-13]}
+SELECT 1
+{"id": "Q13P2", "pass": true, "actual": [-12], "expected": [-12]}
+{"id": "Q14S", "pass": true, "actual": ["bigint", "integer", "integer"], "expected": ["bigint", "integer", "integer"]}
+SELECT 5
+{"id": "Q14", "pass": true, "actual": [[-11, -22, "rating", null], [-11, -21, "review", -52], [-11, -21, "review", -51], [-13, -21, "rating", null], [-11, -21, "rating", null]], "expected": [[-11, -22, "rating", null], [-11, -21, "review", -52], [-11, -21, "review", -51], [-13, -21, "rating", null], [-11, -21, "rating", null]]}
+SELECT 1
+{"id": "Q14P1", "pass": true, "actual": [[-11, -22, "rating", null]], "expected": [[-11, -22, "rating", null]]}
+SELECT 1
+{"id": "Q14P2", "pass": true, "actual": [[-11, -21, "review", -52]], "expected": [[-11, -21, "review", -52]]}
+{"id": "Q15S", "pass": true, "actual": ["bigint", "integer", "integer"], "expected": ["bigint", "integer", "integer"]}
+SELECT 2
+{"id": "Q15", "pass": true, "actual": [[-62, "external-b"], [-61, "external-a"]], "expected": [[-62, "external-b"], [-61, "external-a"]]}
+SELECT 1
+{"id": "Q15P1", "pass": true, "actual": [[-62, "external-b"]], "expected": [[-62, "external-b"]]}
+SELECT 1
+{"id": "Q15P2", "pass": true, "actual": [[-61, "external-a"]], "expected": [[-61, "external-a"]]}
+PLANS
+PLAN nd_search(ndv%_1211,10,0)
+Limit
+  ->  Sort
+        Sort Key: title, id
+        ->  Seq Scan on movies m
+              Filter: (title ~~* '%ndv\%\_1211%'::text)
+PLAN nd_tag(-41,10,0)
+Limit
+  ->  Sort
+        Sort Key: m.title, m.id
+        ->  Hash Join
+              Hash Cond: (m.id = mt.movie_id)
+              ->  Seq Scan on movies m
+              ->  Hash
+                    ->  Seq Scan on movie_tags mt
+                          Filter: (tag_id = '-41'::bigint)
+PLAN nd_ranking(10,0)
+Limit
+  ->  Sort
+        Sort Key: s.avg_rating DESC, s.rating_count DESC, m.id
+        ->  Hash Join
+              Hash Cond: (m.id = s.movie_id)
+              ->  Seq Scan on movies m
+              ->  Hash
+                    ->  Subquery Scan on s
+                          ->  HashAggregate
+                                Group Key: m_1.id
+                                Filter: (count(r.stars) > 0)
+                                ->  Hash Left Join
+                                      Hash Cond: (m_1.id = r.movie_id)
+                                      ->  Seq Scan on movies m_1
+                                      ->  Hash
+                                            ->  Seq Scan on ratings r
+PLAN nd_reviews(-21,10,0)
+Limit
+  ->  Sort
+        Sort Key: r.created_at DESC, r.id DESC
+        ->  Nested Loop
+              Join Filter: (r.id = r_1.id)
+              ->  Nested Loop
+                    Join Filter: (r.user_id = u.id)
+                    ->  Seq Scan on reviews r
+                          Filter: (movie_id = '-21'::bigint)
+                    ->  Seq Scan on users u
+              ->  GroupAggregate
+                    Group Key: r_1.id
+                    ->  Sort
+                          Sort Key: r_1.id
+                          ->  Nested Loop Left Join
+                                Join Filter: (l.review_id = r_1.id)
+                                ->  Seq Scan on reviews r_1
+                                ->  Seq Scan on review_likes l
+PLAN nd_activity(-12,10,0)
+Limit
+  ->  Sort
+        Sort Key: r.created_at DESC, r.user_id, r.movie_id, ('rating'::text), (NULL::bigint)
+        ->  Append
+              ->  Nested Loop
+                    Join Filter: (f.followee_id = r.user_id)
+                    ->  Seq Scan on follows f
+                          Filter: (follower_id = '-12'::bigint)
+                    ->  Seq Scan on ratings r
+              ->  Nested Loop
+                    Join Filter: (f_1.followee_id = c.user_id)
+                    ->  Seq Scan on follows f_1
+                          Filter: (follower_id = '-12'::bigint)
+                    ->  Seq Scan on reviews c
+CASCADES
+INSERT 0 2
+{"id": "V06", "pass": true, "actual": 2, "expected": 2}
+SAVEPOINT
+DELETE 1
+{"id": "D01", "pass": true, "actual": [0, 1], "expected": [0, 1]}
+ROLLBACK
+SAVEPOINT
+DELETE 1
+{"id": "D02", "pass": true, "actual": [0, 2], "expected": [0, 2]}
+ROLLBACK
+SAVEPOINT
+DELETE 1
+{"id": "D03", "pass": true, "actual": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1], "expected": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1]}
+ROLLBACK
+SAVEPOINT
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+DELETE 1
+{"id": "D04", "pass": true, "actual": [0, 0, 0, 0, 0, 0, 0, 0, 1, 1], "expected": [0, 0, 0, 0, 0, 0, 0, 0, 1, 1]}
+ROLLBACK
+ROLLBACK
+CLEANUP
+{"fixture_users" : 0, "fixture_movies" : 0}

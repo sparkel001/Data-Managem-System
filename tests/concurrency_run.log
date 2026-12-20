@@ -1,0 +1,5 @@
+sessions 28596 38640
+{"id": "CC01", "blocked": true, "first": ["2"], "second": ["5"], "actual": ["1|5"], "expected": "1|5", "passed": true}
+{"id": "CC02", "blocked": true, "first": ["-8001"], "second": [], "actual": ["1"], "expected": "1", "passed": true}
+{"id": "CC03", "blocked": true, "first": ["-8001"], "second": [], "actual": ["1"], "expected": "1", "passed": true}
+cleanup ['0|0|0']

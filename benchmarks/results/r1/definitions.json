@@ -1,0 +1,17 @@
+{
+  "ix_external_reviews_movie_id": "CREATE INDEX ix_external_reviews_movie_id ON public.external_reviews USING btree (movie_id, published_at DESC NULLS LAST)",
+  "ix_follows_followee_id": "CREATE INDEX ix_follows_followee_id ON public.follows USING btree (followee_id)",
+  "ix_list_items_movie_id": "CREATE INDEX ix_list_items_movie_id ON public.list_items USING btree (movie_id)",
+  "ix_lists_user_id": "CREATE INDEX ix_lists_user_id ON public.lists USING btree (user_id, created_at DESC)",
+  "ix_movie_credits_person_id": "CREATE INDEX ix_movie_credits_person_id ON public.movie_credits USING btree (person_id, movie_id)",
+  "ix_movie_tags_tag_id": "CREATE INDEX ix_movie_tags_tag_id ON public.movie_tags USING btree (tag_id, movie_id)",
+  "ix_movies_title": "CREATE INDEX ix_movies_title ON public.movies USING gin (title gin_trgm_ops)",
+  "ix_ratings_movie_id": "CREATE INDEX ix_ratings_movie_id ON public.ratings USING btree (movie_id, stars)",
+  "ix_ratings_user_id": "CREATE INDEX ix_ratings_user_id ON public.ratings USING btree (user_id, created_at DESC)",
+  "ix_review_likes_user_id": "CREATE INDEX ix_review_likes_user_id ON public.review_likes USING btree (user_id)",
+  "ix_reviews_movie_id": "CREATE INDEX ix_reviews_movie_id ON public.reviews USING btree (movie_id, created_at DESC)",
+  "ix_reviews_user_id": "CREATE INDEX ix_reviews_user_id ON public.reviews USING btree (user_id, created_at DESC)",
+  "ix_user_movie_status_movie_id": "CREATE INDEX ix_user_movie_status_movie_id ON public.user_movie_status USING btree (movie_id)",
+  "ix_user_movie_status_user_id": "CREATE INDEX ix_user_movie_status_user_id ON public.user_movie_status USING btree (user_id, status, updated_at DESC)",
+  "uq_users_username_ci": "CREATE UNIQUE INDEX uq_users_username_ci ON public.users USING btree (lower(username))"
+}

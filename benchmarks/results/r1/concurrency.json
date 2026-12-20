@@ -1,0 +1,68 @@
+[
+  {
+    "at": "2026-12-13T11:15:06.476305+08:00",
+    "step": "initial committed",
+    "stars": 1
+  },
+  {
+    "at": "2026-12-13T11:15:06.581557+08:00",
+    "step": "A updated, uncommitted",
+    "pid": 25804,
+    "stars": 3
+  },
+  {
+    "at": "2026-12-13T11:15:06.595620+08:00",
+    "step": "B blocked by A",
+    "pid": 3360,
+    "blockers": [
+      25804
+    ]
+  },
+  {
+    "at": "2026-12-13T11:15:06.597034+08:00",
+    "step": "A commit returned"
+  },
+  {
+    "at": "2026-12-13T11:15:06.601883+08:00",
+    "step": "B commit confirmed",
+    "stars": 4
+  },
+  {
+    "at": "2026-12-13T11:15:06.613460+08:00",
+    "step": "view after both commits",
+    "row": [
+      -601,
+      "4.0000000000000000",
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "at": "2026-12-13T11:15:06.617447+08:00",
+    "step": "second statement failed",
+    "state": "23514",
+    "error": "new row for relation \"ratings\" violates check constraint \"ratings_stars_check\""
+  },
+  {
+    "at": "2026-12-13T11:15:06.618495+08:00",
+    "step": "batch rollback confirmed",
+    "row": [
+      -601,
+      "4.0000000000000000",
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "at": "2026-12-13T11:15:06.622721+08:00",
+    "step": "fixture removed"
+  }
+]

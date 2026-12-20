@@ -1,0 +1,272 @@
+{
+  "E2_long": {
+    "indexes": [
+      "ix_movies_title"
+    ],
+    "sql": "SELECT m.id,m.title,m.original_title,m.release_year,m.poster_url FROM movies m WHERE m.title ILIKE %s ESCAPE '!' ORDER BY m.title,m.id LIMIT %s OFFSET %s",
+    "params": [
+      "%流浪星河%",
+      20,
+      0
+    ]
+  },
+  "E2_short": {
+    "indexes": [
+      "ix_movies_title"
+    ],
+    "sql": "SELECT m.id,m.title,m.original_title,m.release_year,m.poster_url FROM movies m WHERE m.title ILIKE %s ESCAPE '!' ORDER BY m.title,m.id LIMIT %s OFFSET %s",
+    "params": [
+      "%城%",
+      20,
+      0
+    ]
+  },
+  "E2_rare": {
+    "indexes": [
+      "ix_movies_title"
+    ],
+    "sql": "SELECT m.id,m.title,m.original_title,m.release_year,m.poster_url FROM movies m WHERE m.title ILIKE %s ESCAPE '!' ORDER BY m.title,m.id LIMIT %s OFFSET %s",
+    "params": [
+      "%000042%",
+      20,
+      0
+    ]
+  },
+  "E2_common": {
+    "indexes": [
+      "ix_movies_title"
+    ],
+    "sql": "SELECT m.id,m.title,m.original_title,m.release_year,m.poster_url FROM movies m WHERE m.title ILIKE %s ESCAPE '!' ORDER BY m.title,m.id LIMIT %s OFFSET %s",
+    "params": [
+      "%synthetic%",
+      20,
+      0
+    ]
+  },
+  "E2_none": {
+    "indexes": [
+      "ix_movies_title"
+    ],
+    "sql": "SELECT m.id,m.title,m.original_title,m.release_year,m.poster_url FROM movies m WHERE m.title ILIKE %s ESCAPE '!' ORDER BY m.title,m.id LIMIT %s OFFSET %s",
+    "params": [
+      "%notfound%",
+      20,
+      0
+    ]
+  },
+  "E3_hot": {
+    "indexes": [
+      "ix_movie_tags_tag_id"
+    ],
+    "sql": "SELECT m.id,m.title,m.original_title,m.release_year,m.poster_url FROM movies m WHERE EXISTS (SELECT FROM movie_tags WHERE movie_id=m.id AND tag_id=ANY(%s)) ORDER BY m.title,m.id LIMIT %s OFFSET %s",
+    "params": [
+      [
+        1
+      ],
+      20,
+      0
+    ]
+  },
+  "E3_cold": {
+    "indexes": [
+      "ix_movie_tags_tag_id"
+    ],
+    "sql": "SELECT m.id,m.title,m.original_title,m.release_year,m.poster_url FROM movies m WHERE EXISTS (SELECT FROM movie_tags WHERE movie_id=m.id AND tag_id=ANY(%s)) ORDER BY m.title,m.id LIMIT %s OFFSET %s",
+    "params": [
+      [
+        2
+      ],
+      20,
+      0
+    ]
+  },
+  "E3_any": {
+    "indexes": [
+      "ix_movie_tags_tag_id"
+    ],
+    "sql": "SELECT m.id,m.title,m.original_title,m.release_year,m.poster_url FROM movies m WHERE EXISTS (SELECT FROM movie_tags WHERE movie_id=m.id AND tag_id=ANY(%s)) ORDER BY m.title,m.id LIMIT %s OFFSET %s",
+    "params": [
+      [
+        2,
+        3
+      ],
+      20,
+      0
+    ]
+  },
+  "E3_all": {
+    "indexes": [
+      "ix_movie_tags_tag_id"
+    ],
+    "sql": "SELECT m.id,m.title,m.original_title,m.release_year,m.poster_url FROM movies m WHERE NOT EXISTS (SELECT FROM unnest(CAST(%s AS bigint[])) AS t(id)\n      WHERE NOT EXISTS (SELECT FROM movie_tags WHERE movie_id=m.id AND tag_id=t.id)) ORDER BY m.title,m.id LIMIT %s OFFSET %s",
+    "params": [
+      [
+        1,
+        3
+      ],
+      20,
+      0
+    ]
+  },
+  "E3_person": {
+    "indexes": [
+      "ix_movie_credits_person_id"
+    ],
+    "sql": "SELECT m.id,m.title,m.original_title,m.release_year,m.poster_url FROM movies m WHERE EXISTS(SELECT FROM movie_credits WHERE movie_id=m.id AND person_id=%s) ORDER BY m.title,m.id LIMIT %s OFFSET %s",
+    "params": [
+      1,
+      20,
+      0
+    ]
+  },
+  "E4_ratings1": {
+    "indexes": [
+      "ix_ratings_user_id"
+    ],
+    "sql": "SELECT * FROM ratings WHERE user_id=%s ORDER BY created_at DESC,movie_id",
+    "params": [
+      1
+    ]
+  },
+  "E4_status1": {
+    "indexes": [
+      "ix_user_movie_status_user_id"
+    ],
+    "sql": "SELECT * FROM user_movie_status WHERE user_id=%s ORDER BY updated_at DESC,movie_id",
+    "params": [
+      1
+    ]
+  },
+  "E4_author1": {
+    "indexes": [
+      "ix_reviews_user_id"
+    ],
+    "sql": "SELECT r.*,l.like_count FROM reviews r JOIN v_review_like_counts l ON l.review_id=r.id WHERE r.user_id=%s ORDER BY r.created_at DESC,r.id",
+    "params": [
+      1
+    ]
+  },
+  "E4_film1": {
+    "indexes": [
+      "ix_reviews_movie_id"
+    ],
+    "sql": "SELECT r.*,l.like_count FROM reviews r JOIN v_review_like_counts l ON l.review_id=r.id WHERE r.movie_id=%s ORDER BY r.created_at DESC,r.id DESC LIMIT %s OFFSET %s",
+    "params": [
+      1,
+      20,
+      0
+    ]
+  },
+  "E5_movie1": {
+    "indexes": [
+      "ix_ratings_movie_id"
+    ],
+    "sql": "SELECT * FROM v_movie_rating_stats WHERE movie_id=%s",
+    "params": [
+      1
+    ]
+  },
+  "E4_ratings2": {
+    "indexes": [
+      "ix_ratings_user_id"
+    ],
+    "sql": "SELECT * FROM ratings WHERE user_id=%s ORDER BY created_at DESC,movie_id",
+    "params": [
+      2
+    ]
+  },
+  "E4_status2": {
+    "indexes": [
+      "ix_user_movie_status_user_id"
+    ],
+    "sql": "SELECT * FROM user_movie_status WHERE user_id=%s ORDER BY updated_at DESC,movie_id",
+    "params": [
+      2
+    ]
+  },
+  "E4_author2": {
+    "indexes": [
+      "ix_reviews_user_id"
+    ],
+    "sql": "SELECT r.*,l.like_count FROM reviews r JOIN v_review_like_counts l ON l.review_id=r.id WHERE r.user_id=%s ORDER BY r.created_at DESC,r.id",
+    "params": [
+      2
+    ]
+  },
+  "E4_film2": {
+    "indexes": [
+      "ix_reviews_movie_id"
+    ],
+    "sql": "SELECT r.*,l.like_count FROM reviews r JOIN v_review_like_counts l ON l.review_id=r.id WHERE r.movie_id=%s ORDER BY r.created_at DESC,r.id DESC LIMIT %s OFFSET %s",
+    "params": [
+      2,
+      20,
+      0
+    ]
+  },
+  "E5_movie2": {
+    "indexes": [
+      "ix_ratings_movie_id"
+    ],
+    "sql": "SELECT * FROM v_movie_rating_stats WHERE movie_id=%s",
+    "params": [
+      2
+    ]
+  },
+  "E5_avg": {
+    "indexes": [
+      "ix_ratings_movie_id"
+    ],
+    "sql": "SELECT s.*,m.title FROM v_movie_rating_stats s JOIN movies m ON m.id=s.movie_id WHERE rating_count>0 ORDER BY avg_rating DESC,rating_count DESC,movie_id LIMIT %s OFFSET %s",
+    "params": [
+      20,
+      0
+    ]
+  },
+  "E5_count": {
+    "indexes": [
+      "ix_ratings_movie_id"
+    ],
+    "sql": "SELECT s.*,m.title FROM v_movie_rating_stats s JOIN movies m ON m.id=s.movie_id WHERE rating_count>0 ORDER BY rating_count DESC,avg_rating DESC,movie_id LIMIT %s OFFSET %s",
+    "params": [
+      20,
+      0
+    ]
+  },
+  "E6_feed1": {
+    "indexes": [
+      "ix_ratings_user_id",
+      "ix_reviews_user_id"
+    ],
+    "sql": "SELECT * FROM v_following_activity WHERE viewer_id=%s ORDER BY activity_at DESC,actor_id,movie_id,activity_type,review_id LIMIT %s OFFSET %s",
+    "params": [
+      1,
+      20,
+      0
+    ]
+  },
+  "E6_feed2": {
+    "indexes": [
+      "ix_ratings_user_id",
+      "ix_reviews_user_id"
+    ],
+    "sql": "SELECT * FROM v_following_activity WHERE viewer_id=%s ORDER BY activity_at DESC,actor_id,movie_id,activity_type,review_id LIMIT %s OFFSET %s",
+    "params": [
+      2,
+      20,
+      0
+    ]
+  },
+  "E6_feed3": {
+    "indexes": [
+      "ix_ratings_user_id",
+      "ix_reviews_user_id"
+    ],
+    "sql": "SELECT * FROM v_following_activity WHERE viewer_id=%s ORDER BY activity_at DESC,actor_id,movie_id,activity_type,review_id LIMIT %s OFFSET %s",
+    "params": [
+      3,
+      20,
+      0
+    ]
+  }
+}

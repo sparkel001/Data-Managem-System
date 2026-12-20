@@ -1,0 +1,29 @@
+{
+  "pg_dump_bytes": 363635,
+  "sha256": "f192ed8b618a1ed09f8ce343fee876c46db210e022ea54fd355fea92df8af49d",
+  "restore_target": "isolated",
+  "restored_and_live_original_columns_equal": true,
+  "unchanged_table_count": 15,
+  "old_column_rows": {
+    "external_reviews": 1250,
+    "follows": 0,
+    "list_items": 0,
+    "lists": 0,
+    "movie_credits": 2892,
+    "movie_tags": 740,
+    "movies": 250,
+    "people": 2750,
+    "ratings": 0,
+    "review_likes": 0,
+    "reviews": 0,
+    "source_movie_stats": 250,
+    "tags": 27,
+    "user_movie_status": 0,
+    "users": 0
+  },
+  "times": 1250,
+  "films": 250,
+  "original_names": 380,
+  "replay": "same content",
+  "script_sha256": "44371c6485b4c7ed4334f52e4400560f43d8b424ed6b3ac250c0f8a73bc2ee52"
+}

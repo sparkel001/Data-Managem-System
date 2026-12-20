@@ -1,0 +1,157 @@
+{
+  "database": {
+    "verified_at": "2026-12-13T11:24:58.861799+08:00",
+    "schema_sha256": "b1bbf02d8871b82ab93e7458f4175a4da05da2bcff246713703123eb633c4a72",
+    "unchanged_tables": [
+      "external_reviews",
+      "follows",
+      "list_items",
+      "lists",
+      "movie_credits",
+      "movie_tags",
+      "movies",
+      "people",
+      "ratings",
+      "review_likes",
+      "reviews",
+      "source_movie_stats",
+      "tags",
+      "user_movie_status",
+      "users"
+    ],
+    "catalog_sha256": "0d24e0ea67ed99b4d6ad11082bd37f43252abb363b81dcd71d658ba7e5411831",
+    "catalog_counts": {
+      "columns": 64,
+      "keys": 57,
+      "indexes": 15,
+      "triggers": 5,
+      "views": 3
+    },
+    "actual_movies": [
+      [
+        1,
+        "1292052",
+        "肖申克的救赎"
+      ]
+    ],
+    "other_project_sessions": [],
+    "benchmark_indexes_restored": [
+      "ix_external_reviews_movie_id",
+      "ix_follows_followee_id",
+      "ix_list_items_movie_id",
+      "ix_lists_user_id",
+      "ix_movie_credits_person_id",
+      "ix_movie_tags_tag_id",
+      "ix_movies_title",
+      "ix_ratings_movie_id",
+      "ix_ratings_user_id",
+      "ix_review_likes_user_id",
+      "ix_reviews_movie_id",
+      "ix_reviews_user_id",
+      "ix_user_movie_status_movie_id",
+      "ix_user_movie_status_user_id",
+      "uq_users_username_ci"
+    ],
+    "benchmark_database": "new_douban_benchmark",
+    "rating_errors": 0,
+    "rated_and_unrated": [
+      9999,
+      1,
+      "100000"
+    ],
+    "activity": {
+      "1": {
+        "events": {
+          "rating": 34,
+          "review": 20
+        },
+        "ordered_sha256": "9ae11d6b150f93ed4f810f03047dd24b1cd0ac4670429c5dd1f58a6d348648cd",
+        "source_and_first_two_pages_equal": true
+      },
+      "2": {
+        "events": {
+          "rating": 286,
+          "review": 133
+        },
+        "ordered_sha256": "08cc9d98c7944f1bbffcce68f704b2a8736648c60233d2eeac6e707a24007034",
+        "source_and_first_two_pages_equal": true
+      },
+      "3": {
+        "events": {
+          "rating": 48396,
+          "review": 24000
+        },
+        "ordered_sha256": "fbecfc8eb62d68619781d5230276f4500ac9d3479b7902f62f09823dc6a29d90",
+        "source_and_first_two_pages_equal": true
+      }
+    },
+    "large_query_hashes_equal": 25
+  },
+  "regression": {
+    "junit": {
+      "tests": "55",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "37.356",
+      "timestamp": "2026-12-13T11:24:19.061757+08:00"
+    },
+    "http_get_200": 25,
+    "api_operations": [
+      "DELETE /lists/{}",
+      "DELETE /lists/{}/items/{}",
+      "DELETE /movies/{}/rating",
+      "DELETE /movies/{}/status",
+      "DELETE /reviews/{}",
+      "DELETE /reviews/{}/likes",
+      "DELETE /users/{}/follow",
+      "GET /lists/{}",
+      "GET /me",
+      "GET /me/activity",
+      "GET /me/followers",
+      "GET /me/following",
+      "GET /me/liked-reviews",
+      "GET /me/lists",
+      "GET /me/records",
+      "GET /movies",
+      "GET /movies/{}",
+      "GET /movies/{}/rating",
+      "GET /movies/{}/reviews",
+      "GET /movies/{}/stats",
+      "GET /movies/{}/status",
+      "GET /rankings",
+      "GET /reviews/{}/likes",
+      "GET /tags",
+      "GET /users/{}",
+      "GET /users/{}/counts",
+      "GET /users/{}/lists",
+      "PATCH /lists/{}/items/{}",
+      "PATCH /reviews/{}",
+      "POST /auth/login",
+      "POST /auth/logout",
+      "POST /auth/register",
+      "POST /lists",
+      "POST /lists/{}/items",
+      "POST /movies/{}/rating",
+      "POST /movies/{}/reviews",
+      "POST /reviews/{}/likes",
+      "POST /users/{}/follow",
+      "PUT /lists/{}",
+      "PUT /movies/{}/rating",
+      "PUT /movies/{}/status"
+    ],
+    "missing": [],
+    "js_errors": [
+      "0",
+      "0"
+    ],
+    "pytest": "============= 40 passed, 1 warning, 15 subtests passed in 37.35s ==============",
+    "versions": {
+      "pytest": "9.2.0",
+      "fastapi": "0.168.0",
+      "SQLAlchemy": "2.1.10",
+      "psycopg": "3.3.10",
+      "uvicorn": "0.56.0"
+    }
+  }
+}

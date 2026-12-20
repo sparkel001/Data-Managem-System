@@ -1,0 +1,143 @@
+erDiagram
+    users {
+        bigint id PK "用户编号"
+        text username "登录名"
+        text nickname "昵称"
+        text password_hash "加盐口令哈希"
+        timestamptz created_at "注册时间"
+    }
+    login_sessions {
+        bytea digest PK "令牌摘要"
+        bigint user_id FK "账号"
+        bigint issued_at "签发秒数"
+        bigint expires_at "到期秒数"
+        bytea binding "身份校验值"
+    }
+    movies {
+        bigint id PK "电影编号"
+        text source_id UK "豆瓣条目编号"
+        text title "片名"
+        text original_title "原名"
+        integer release_year "上映年份"
+        text synopsis "简介"
+        text poster_url "海报地址"
+    }
+    people {
+        bigint id PK "人员编号"
+        text name "姓名"
+        text source_person_id UK "豆瓣人物 ID，可空"
+    }
+    movie_credits {
+        bigint movie_id PK, FK "电影"
+        bigint person_id PK, FK "人员"
+        text credit_role PK "职务代码 director 或 actor"
+        integer billing_order "署名顺序"
+    }
+    tags {
+        bigint id PK "标签编号"
+        text name UK "标签名"
+    }
+    movie_tags {
+        bigint movie_id PK, FK "电影"
+        bigint tag_id PK, FK "标签"
+    }
+    source_movie_stats {
+        bigint movie_id PK, FK "电影"
+        numeric source_score "原站均分"
+        bigint vote_count "原站评分人数"
+        timestamptz captured_at "可空 带时区时刻"
+        text capture_precision "非空 默认 instant"
+        date capture_date "单日或起日"
+        date capture_end "区间末日"
+        integer capture_year "仅知道年份"
+    }
+    external_reviews {
+        bigint id PK "示例编号"
+        bigint movie_id FK "电影"
+        text source_review_id UK "豆瓣短评 ID，可空"
+        text source_url "原站短评链接，可空"
+        text author_name "来源署名"
+        text content "示例正文"
+        timestamptz published_at "有时区依据的发表时刻"
+        text published_raw "时间原文，可空"
+    }
+    ratings {
+        bigint user_id PK, FK "评分者"
+        bigint movie_id PK, FK "电影"
+        smallint stars "星级"
+        timestamptz created_at "首次评分时间"
+        timestamptz updated_at "最近评分时间"
+    }
+    reviews {
+        bigint id PK "短评编号"
+        bigint user_id FK "作者"
+        bigint movie_id FK "电影"
+        text content "短评正文"
+        timestamptz created_at "发表时间"
+        timestamptz updated_at "最近编辑时间"
+    }
+    user_movie_status {
+        bigint user_id PK, FK "用户"
+        bigint movie_id PK, FK "电影"
+        text status "观影状态"
+        timestamptz updated_at "最近标记时间"
+    }
+    lists {
+        bigint id PK "片单编号"
+        bigint user_id FK "创建者"
+        text title "片单名"
+        text description "片单说明"
+        timestamptz created_at "创建时间"
+    }
+    list_items {
+        bigint list_id PK, FK "所属片单"
+        bigint movie_id PK, FK "收录电影"
+        text recommendation "推荐语"
+        timestamptz added_at "加入时间"
+    }
+    review_likes {
+        bigint review_id PK, FK "目标短评"
+        bigint user_id PK, FK "点赞者"
+        timestamptz created_at "点赞时间"
+    }
+    follows {
+        bigint follower_id PK, FK "关注者"
+        bigint followee_id PK, FK "被关注者"
+        timestamptz created_at "关注时间"
+    }
+
+    movies ||--o{ movie_credits : "movie_id"
+    people ||--o{ movie_credits : "person_id"
+    movies ||--o{ movie_tags : "movie_id"
+    tags ||--o{ movie_tags : "tag_id"
+    movies ||--o| source_movie_stats : "movie_id"
+    movies ||..o{ external_reviews : "movie_id"
+    users ||--o{ ratings : "user_id"
+    movies ||--o{ ratings : "movie_id"
+    users ||..o{ reviews : "user_id"
+    movies ||..o{ reviews : "movie_id"
+    users ||--o{ user_movie_status : "user_id"
+    movies ||--o{ user_movie_status : "movie_id"
+    users ||..o{ lists : "user_id"
+    lists ||--o{ list_items : "list_id"
+    movies ||--o{ list_items : "movie_id"
+    reviews ||--o{ review_likes : "review_id"
+    users ||--o{ review_likes : "user_id"
+    users ||--o{ follows : "follower_id"
+    users ||--o{ follows : "followee_id"
+
+    %% Optional enrichment schema (formal and historical installations)
+    film["enrichment.film"] {
+        bigint movie_id PK, FK "电影"
+        text region "地区"
+        text runtime "片长"
+        text[] aliases "译名"
+        text release_date_raw "发行日期原文"
+    }
+    credit_name["enrichment.credit_name"] {
+        bigint person_id PK, FK "人员"
+        text original_name "外文署名"
+    }
+    movies ||--o| film : "movie_id"
+    people ||--o| credit_name : "person_id"
+    users ||..o{ login_sessions : "user_id"

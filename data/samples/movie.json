@@ -1,0 +1,219 @@
+[
+  {
+    "source_id": "1292052",
+    "title": "肖申克的救赎",
+    "original_title": "The Shawshank Redemption",
+    "source_url": "https://movie.douban.com/subject/1292052/",
+    "release_date": "1994-09-10",
+    "release_year": 1994,
+    "synopsis": "银行家安迪被判入狱，在肖申克监狱结识了瑞德。他利用自己的财务知识帮助狱中人，也在漫长的服刑岁月里为重获自由做准备。",
+    "people": [
+      {
+        "name": "弗兰克·德拉邦特",
+        "source_person_id": "27253735",
+        "credit_role": "director",
+        "billing_order": 1
+      },
+      {
+        "name": "蒂姆·罗宾斯",
+        "source_person_id": "27260288",
+        "credit_role": "actor",
+        "billing_order": 1
+      },
+      {
+        "name": "摩根·弗里曼",
+        "source_person_id": "27260301",
+        "credit_role": "actor",
+        "billing_order": 2
+      },
+      {
+        "name": "鲍勃·冈顿",
+        "source_person_id": "27246934",
+        "credit_role": "actor",
+        "billing_order": 3
+      },
+      {
+        "name": "威廉·赛德勒",
+        "source_person_id": "27205785",
+        "credit_role": "actor",
+        "billing_order": 4
+      },
+      {
+        "name": "克兰西·布朗",
+        "source_person_id": "27219521",
+        "credit_role": "actor",
+        "billing_order": 5
+      },
+      {
+        "name": "吉尔·贝罗斯",
+        "source_person_id": "27216303",
+        "credit_role": "actor",
+        "billing_order": 6
+      },
+      {
+        "name": "马克·罗斯顿",
+        "source_person_id": "27260625",
+        "credit_role": "actor",
+        "billing_order": 7
+      },
+      {
+        "name": "詹姆斯·惠特摩",
+        "source_person_id": "27233634",
+        "credit_role": "actor",
+        "billing_order": 8
+      },
+      {
+        "name": "杰弗里·德曼",
+        "source_person_id": "27293064",
+        "credit_role": "actor",
+        "billing_order": 9
+      },
+      {
+        "name": "拉里·布兰登伯格",
+        "source_person_id": "27279787",
+        "credit_role": "actor",
+        "billing_order": 10
+      },
+      {
+        "name": "尼尔·吉恩托利",
+        "source_person_id": "27304832",
+        "credit_role": "actor",
+        "billing_order": 11
+      },
+      {
+        "name": "布赖恩·利比",
+        "source_person_id": "27546123",
+        "credit_role": "actor",
+        "billing_order": 12
+      },
+      {
+        "name": "大卫·普罗瓦尔",
+        "source_person_id": "27253983",
+        "credit_role": "actor",
+        "billing_order": 13
+      },
+      {
+        "name": "约瑟夫·劳格诺",
+        "source_person_id": "27546124",
+        "credit_role": "actor",
+        "billing_order": 14
+      },
+      {
+        "name": "祖德·塞克利拉",
+        "source_person_id": "27494501",
+        "credit_role": "actor",
+        "billing_order": 15
+      },
+      {
+        "name": "保罗·麦克兰尼",
+        "source_person_id": "27219748",
+        "credit_role": "actor",
+        "billing_order": 16
+      },
+      {
+        "name": "芮妮·布莱恩",
+        "source_person_id": "30182674",
+        "credit_role": "actor",
+        "billing_order": 17
+      },
+      {
+        "name": "阿方索·弗里曼",
+        "source_person_id": "27289363",
+        "credit_role": "actor",
+        "billing_order": 18
+      },
+      {
+        "name": "V·J·福斯特",
+        "source_person_id": "27492451",
+        "credit_role": "actor",
+        "billing_order": 19
+      },
+      {
+        "name": "弗兰克·梅德拉诺",
+        "source_person_id": "27206325",
+        "credit_role": "actor",
+        "billing_order": 20
+      },
+      {
+        "name": "马克·迈尔斯",
+        "source_person_id": "30182677",
+        "credit_role": "actor",
+        "billing_order": 21
+      },
+      {
+        "name": "尼尔·萨默斯",
+        "source_person_id": "27356038",
+        "credit_role": "actor",
+        "billing_order": 22
+      },
+      {
+        "name": "耐德·巴拉米",
+        "source_person_id": "27253994",
+        "credit_role": "actor",
+        "billing_order": 23
+      },
+      {
+        "name": "布赖恩·戴拉特",
+        "source_person_id": "27206411",
+        "credit_role": "actor",
+        "billing_order": 24
+      },
+      {
+        "name": "唐·麦克马纳斯",
+        "source_person_id": "27552265",
+        "credit_role": "actor",
+        "billing_order": 25
+      }
+    ],
+    "tags": [
+      "剧情",
+      "犯罪"
+    ],
+    "source_score": "9.7",
+    "vote_count": 3372489,
+    "captured_at": "2026-12-12T05:13:36.485232+00:00",
+    "poster_url": null,
+    "external_reviews": [
+      {
+        "source_review_id": "233959689",
+        "source_url": "https://movie.douban.com/comment/233959689/",
+        "content": "策划了19年的私奔……",
+        "author_name": "711|湯不餓",
+        "published_at": null,
+        "published_at_raw": "2010-03-27 21:30:29"
+      },
+      {
+        "source_review_id": "3728484",
+        "source_url": "https://movie.douban.com/comment/3728484/",
+        "content": "关于希望最强有力的注释。",
+        "author_name": "艾小柯",
+        "published_at": null,
+        "published_at_raw": "2006-06-20 03:18:55"
+      }
+    ],
+    "verified_on": "2026-12-12",
+    "release_labels": [
+      "2026-08-28(中国大陆)",
+      "1994-09-10(多伦多电影节)",
+      "1994-10-14(美国)"
+    ],
+    "field_sources": {
+      "source_id": "https://movie.douban.com/subject/1292052/",
+      "title": "https://movie.douban.com/subject/1292052/",
+      "original_title": "https://movie.douban.com/subject/1292052/",
+      "source_url": "https://movie.douban.com/subject/1292052/",
+      "release_date": "https://movie.douban.com/subject/1292052/",
+      "release_year": "https://movie.douban.com/subject/1292052/",
+      "synopsis": "https://movie.douban.com/subject/1292052/",
+      "people": "https://movie.douban.com/subject/1292052/",
+      "tags": "https://movie.douban.com/subject/1292052/",
+      "source_score": "https://movie.douban.com/subject/1292052/",
+      "vote_count": "https://movie.douban.com/subject/1292052/",
+      "captured_at": "https://movie.douban.com/subject/1292052/",
+      "poster_url": "https://movie.douban.com/subject/1292052/",
+      "verified_on": "https://movie.douban.com/subject/1292052/",
+      "release_labels": "https://movie.douban.com/subject/1292052/",
+      "external_reviews": "https://movie.douban.com/subject/1292052/"
+    }
+  }
+]

@@ -1,0 +1,182 @@
+{
+  "S": {
+    "time": "2026-12-12T21:39:17.393982+08:00",
+    "seconds": 0.3826954000032856,
+    "rows": {
+      "external_reviews": 0,
+      "follows": 500,
+      "list_items": 500,
+      "lists": 100,
+      "movie_credits": 500,
+      "movie_tags": 314,
+      "movies": 100,
+      "people": 50,
+      "ratings": 1000,
+      "review_likes": 1000,
+      "reviews": 500,
+      "source_movie_stats": 0,
+      "tags": 32,
+      "user_movie_status": 500,
+      "users": 100
+    },
+    "seed": 42,
+    "violations": {
+      "movie_credits.movie_id": 0,
+      "movie_credits.person_id": 0,
+      "movie_tags.movie_id": 0,
+      "movie_tags.tag_id": 0,
+      "source_movie_stats.movie_id": 0,
+      "review_likes.user_id": 0,
+      "external_reviews.movie_id": 0,
+      "ratings.user_id": 0,
+      "ratings.movie_id": 0,
+      "reviews.user_id": 0,
+      "reviews.movie_id": 0,
+      "user_movie_status.user_id": 0,
+      "user_movie_status.movie_id": 0,
+      "lists.user_id": 0,
+      "list_items.list_id": 0,
+      "list_items.movie_id": 0,
+      "review_likes.review_id": 0,
+      "follows.follower_id": 0,
+      "follows.followee_id": 0,
+      "self_like": 0,
+      "self_follow": 0
+    },
+    "bytes": 11169115,
+    "follow_counts": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        15
+      ],
+      [
+        3,
+        50
+      ]
+    ]
+  },
+  "M": {
+    "time": "2026-12-12T21:39:22.431470+08:00",
+    "seconds": 1.6313940000000002,
+    "rows": {
+      "external_reviews": 0,
+      "follows": 5000,
+      "list_items": 5000,
+      "lists": 1000,
+      "movie_credits": 5000,
+      "movie_tags": 3143,
+      "movies": 1000,
+      "people": 500,
+      "ratings": 10000,
+      "review_likes": 10000,
+      "reviews": 5000,
+      "source_movie_stats": 0,
+      "tags": 32,
+      "user_movie_status": 5000,
+      "users": 1000
+    },
+    "seed": 42,
+    "violations": {
+      "movie_credits.movie_id": 0,
+      "movie_credits.person_id": 0,
+      "movie_tags.movie_id": 0,
+      "movie_tags.tag_id": 0,
+      "source_movie_stats.movie_id": 0,
+      "review_likes.user_id": 0,
+      "external_reviews.movie_id": 0,
+      "ratings.user_id": 0,
+      "ratings.movie_id": 0,
+      "reviews.user_id": 0,
+      "reviews.movie_id": 0,
+      "user_movie_status.user_id": 0,
+      "user_movie_status.movie_id": 0,
+      "lists.user_id": 0,
+      "list_items.list_id": 0,
+      "list_items.movie_id": 0,
+      "review_likes.review_id": 0,
+      "follows.follower_id": 0,
+      "follows.followee_id": 0,
+      "self_like": 0,
+      "self_follow": 0
+    },
+    "bytes": 18468187,
+    "follow_counts": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        15
+      ],
+      [
+        3,
+        500
+      ]
+    ]
+  },
+  "L": {
+    "time": "2026-12-12T21:39:46.916572+08:00",
+    "seconds": 14.62337750000006,
+    "rows": {
+      "external_reviews": 0,
+      "follows": 50000,
+      "list_items": 25000,
+      "lists": 5000,
+      "movie_credits": 50000,
+      "movie_tags": 31436,
+      "movies": 10000,
+      "people": 5000,
+      "ratings": 100000,
+      "review_likes": 100000,
+      "reviews": 50000,
+      "source_movie_stats": 0,
+      "tags": 32,
+      "user_movie_status": 50000,
+      "users": 5000
+    },
+    "seed": 42,
+    "violations": {
+      "movie_credits.movie_id": 0,
+      "movie_credits.person_id": 0,
+      "movie_tags.movie_id": 0,
+      "movie_tags.tag_id": 0,
+      "source_movie_stats.movie_id": 0,
+      "review_likes.user_id": 0,
+      "external_reviews.movie_id": 0,
+      "ratings.user_id": 0,
+      "ratings.movie_id": 0,
+      "reviews.user_id": 0,
+      "reviews.movie_id": 0,
+      "user_movie_status.user_id": 0,
+      "user_movie_status.movie_id": 0,
+      "lists.user_id": 0,
+      "list_items.list_id": 0,
+      "list_items.movie_id": 0,
+      "review_likes.review_id": 0,
+      "follows.follower_id": 0,
+      "follows.followee_id": 0,
+      "self_like": 0,
+      "self_follow": 0
+    },
+    "bytes": 85650779,
+    "follow_counts": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        15
+      ],
+      [
+        3,
+        2500
+      ]
+    ]
+  }
+}

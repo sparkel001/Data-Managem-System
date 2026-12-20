@@ -1,0 +1,11 @@
+﻿scale,query,mode,batch,iteration,median_ms,peak_ms,peak_to_median,same_as_modal_plan,hit,read,indexes
+L,E4_status2,A,4,2,0.025,0.524,20.96,True,3,0,ix_user_movie_status_user_id
+S,E2_rare,A,4,4,0.143,0.657,4.59440559,True,2,0,
+S,E2_rare,B,3,5,0.154,0.6,3.8961039,True,2,0,
+S,E3_hot,B,2,2,0.2345,0.905,3.85927505,True,4,0,
+L,E4_ratings2,A,4,8,0.0275,0.103,3.74545455,True,4,0,ix_ratings_user_id
+S,E4_ratings1,B,2,3,0.044,0.147,3.34090909,True,11,0,ratings_pkey
+L,E4_author1,A,4,5,62.7855,158.07,2.51761951,True,1235,0,reviews_pkey review_likes_pkey ix_reviews_user_id
+M,E3_any,A,1,6,0.694,1.679,2.41930836,True,17,0,ix_movie_tags_tag_id
+S,E6_feed2,B,2,9,0.4,0.96,2.4,True,21,0,follows_pkey follows_pkey
+S,E5_movie2,B,3,5,0.1075,0.231,2.14883721,True,11,0,

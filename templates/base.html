@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} · FilmNote</title>
+<link rel="icon" href="/static/images/mark.svg?v=ticket">
+<link rel="stylesheet" href="/static/css/site.css?v=gov16">
+<script type="module" src="/static/js/site.js?v=gov16"></script>
+<link rel="stylesheet" href="/static/css/explore.css?v=gov16">
+</head>
+<body data-page="{{ page }}" data-id="{{ item }}"{% if demo_ratings is defined %} data-demo-ratings="{{ demo_ratings|int }}"{% endif %}>
+<a class="skip" href="#main">跳至正文</a>
+<svg width="0" height="0" class="symbols" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></symbol>
+<symbol id="i-charts" viewBox="0 0 24 24"><path d="M5 20V11m7 9V3m7 17V7"/></symbol>
+<symbol id="i-collections" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M2 20v-2q0-5 6-5t6 5v2M8 3a4 4 0 1 0 .01 0M16 3a4 4 0 0 1 0 8m1 2q5 0 5 6"/></symbol>
+<symbol id="i-records" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M4 11v10h16V11"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></symbol>
+<symbol id="i-reviews" viewBox="0 0 24 24"><path d="M3 4h18v14H10l-5 4v-4H3zM7 9h10M7 13h6"/></symbol>
+<symbol id="i-media" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM2 18l6-6 4 4 4-6 6 8M8 9h1"/></symbol>
+<symbol id="i-related" viewBox="0 0 24 24"><path d="M10 14l4-4m-6 0-4 4a4 4 0 0 0 6 6l4-4m-4-8 4-4a4 4 0 0 1 6 6l-4 4"/></symbol>
+<symbol id="i-overview" viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM14 2v6h6M9 12h7M9 16h7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol></svg>
+<header><div class="wrap bar">
+<a class="brand" href="/"><img src="/static/images/filmnote.svg" alt="FilmNote"></a>
+<nav aria-label="主导航">
+{% for key,label,url in [('home','发现','/'),('charts','排行榜','/charts'),('collections','片单','/collections'),('records','观影记录','/records'),('activity','动态','/activity')] %}
+<a href="{{ url }}"{% if page==key or (key=='home' and page=='film') or (key=='collections' and page=='collection') %} aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-{{ key }}"/></svg>{{ label }}</a>
+{% endfor %}
+</nav>
+<form class="search" action="/" role="search">
+<input type="search" name="q" placeholder="搜索电影、导演或演员…" maxlength="200" aria-label="搜索电影">
+<button aria-label="搜索"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+</form>
+<div id="account" class="row"></div>
+</div></header>
+<main class="wrap" id="main" tabindex="-1" aria-busy="true"><div class="skeleton {{ page }}" role="status" aria-label="加载中">{% if page=='home' and request.query_params.get('q') %}<p class="muted">正在搜索电影…</p>{% endif %}
+{% if page=='film' %}<div class="sk tool"></div><div class="summaryGrid"><div class="sk image"></div>{% for x in range(2) %}<div class="sheet">{% for i in range(8) %}<div class="sk"></div>{% endfor %}</div>{% endfor %}</div>{% endif %}
+{% if page in ['profile','people'] %}<div class="row"><div class="sk circle"></div><div class="sk name"></div></div>{% endif %}
+{% if page=='home' %}<div class="sk banner"></div>{% endif %}
+{% for i in range(3) %}<div class="row sheet"><div class="sk thumb"></div><div class="grow"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>{% endfor %}
+</div></main>
+<div id="notice" role="status" aria-live="polite"></div>
+<footer><div class="wrap row between"><b>FilmNote</b><span>发现电影，记录你的观影生活。</span></div></footer>
+</body></html>

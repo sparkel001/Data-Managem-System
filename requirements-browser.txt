@@ -1,0 +1,3 @@
+-r requirements-backend.txt
+# Browser probes run with Node.js and the pinned Playwright in package.json.
+# Pillow is inherited from the runtime requirements for historical data and WebP fixtures.

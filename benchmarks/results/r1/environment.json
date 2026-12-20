@@ -1,0 +1,135 @@
+{
+  "time": "2026-12-12T21:37:48.418598+08:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+  "psycopg": "3.3.10",
+  "settings": [
+    [
+      "autovacuum",
+      "on",
+      null
+    ],
+    [
+      "block_size",
+      "8192",
+      null
+    ],
+    [
+      "data_directory",
+      "[PGDATA]",
+      null
+    ],
+    [
+      "default_statistics_target",
+      "100",
+      null
+    ],
+    [
+      "effective_cache_size",
+      "524288",
+      "8kB"
+    ],
+    [
+      "enable_seqscan",
+      "on",
+      null
+    ],
+    [
+      "gin_pending_list_limit",
+      "4096",
+      "kB"
+    ],
+    [
+      "jit",
+      "on",
+      null
+    ],
+    [
+      "lc_collate",
+      "Chinese_China.936",
+      null
+    ],
+    [
+      "maintenance_work_mem",
+      "65536",
+      "kB"
+    ],
+    [
+      "max_parallel_workers_per_gather",
+      "2",
+      null
+    ],
+    [
+      "random_page_cost",
+      "4",
+      null
+    ],
+    [
+      "seq_page_cost",
+      "1",
+      null
+    ],
+    [
+      "server_encoding",
+      "UTF8",
+      null
+    ],
+    [
+      "shared_buffers",
+      "16384",
+      "8kB"
+    ],
+    [
+      "synchronous_commit",
+      "on",
+      null
+    ],
+    [
+      "track_io_timing",
+      "off",
+      null
+    ],
+    [
+      "wal_level",
+      "replica",
+      null
+    ],
+    [
+      "work_mem",
+      "4096",
+      "kB"
+    ]
+  ],
+  "postgres": "PostgreSQL 14.24, compiled by Visual C++ build 1944, 64-bit",
+  "trgm": "1.6",
+  "config": {
+    "seed": 42,
+    "run": "r1",
+    "sizes": {
+      "S": [
+        100,
+        100,
+        1000,
+        500,
+        1000,
+        500
+      ],
+      "M": [
+        1000,
+        1000,
+        10000,
+        5000,
+        10000,
+        5000
+      ],
+      "L": [
+        10000,
+        5000,
+        100000,
+        50000,
+        100000,
+        50000
+      ]
+    }
+  }
+}

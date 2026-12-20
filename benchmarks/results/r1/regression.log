@@ -1,0 +1,201 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+plugins: anyio-4.16.0, platformdirs-4.14.10
+collecting ... collected 40 items
+
+tests/test_backend.py::test_auth PASSED
+tests/test_backend.py::test_unauthorized_and_spoofing PASSED
+tests/test_backend.py::test_catalog PASSED
+tests/test_backend.py::test_status PASSED
+tests/test_backend.py::test_ratings PASSED
+tests/test_backend.py::test_reviews PASSED
+tests/test_backend.py::test_lists PASSED
+tests/test_backend.py::test_activity PASSED
+tests/test_backend.py::test_database_rollback PASSED
+tests/test_backend.py::test_concurrent PASSED
+tests/test_backend.py::test_roles_and_public_data PASSED
+tests/test_backend.py::test_distribution_and_deletion PASSED
+tests/test_backend.py::test_spoof_inputs_and_validation PASSED
+tests/test_browser_capture.py::CaptureTests::test_batch PASSED
+tests/test_browser_capture.py::CaptureTests::test_missing_identity_and_list PASSED
+tests/test_browser_capture.py::CaptureTests::test_saved_title_and_empty_comment_placeholder PASSED
+tests/test_catalog_api.py::test_search_and_detail PASSED
+tests/test_catalog_api.py::test_inputs_and_pagination PASSED
+tests/test_frontend.py::test_counts_and_likes PASSED
+tests/test_frontend.py::test_page[/] PASSED
+tests/test_frontend.py::test_page[/film/{id:int}] PASSED
+tests/test_frontend.py::test_page[/charts] PASSED
+tests/test_frontend.py::test_page[/login] PASSED
+tests/test_frontend.py::test_page[/register] PASSED
+tests/test_frontend.py::test_page[/profile] PASSED
+tests/test_frontend.py::test_page[/records] PASSED
+tests/test_frontend.py::test_page[/collections] PASSED
+tests/test_frontend.py::test_page[/collection/{id:int}] PASSED
+tests/test_frontend.py::test_page[/people/{id:int}] PASSED
+tests/test_frontend.py::test_page[/activity] PASSED
+tests/test_frontend.py::test_http Browser 159.0.4402.55 read
+PASS skeleton 1366
+decoded posters 0
+home 1366 poster 0
+READ 1366 home and film, five external reviews
+PASS skeleton 390
+decoded posters 0
+home 390 poster 0
+READ 390 home and film, five external reviews
+JS errors 0
+GET /movies 200
+GET /movies/1 200
+GET /movies/1/reviews 200
+GET /movies/1/stats 200
+GET /rankings 200
+GET /tags 200
+browser errors []
+HTTP / 200 text/html; charset=utf-8
+HTTP /film/1 200 text/html; charset=utf-8
+HTTP /charts 200 text/html; charset=utf-8
+HTTP /login 200 text/html; charset=utf-8
+HTTP /register 200 text/html; charset=utf-8
+HTTP /profile 200 text/html; charset=utf-8
+HTTP /records 200 text/html; charset=utf-8
+HTTP /collections 200 text/html; charset=utf-8
+HTTP /collection/1 200 text/html; charset=utf-8
+HTTP /people/1 200 text/html; charset=utf-8
+HTTP /activity 200 text/html; charset=utf-8
+HTTP /static/css/site.css 200 text/css; charset=utf-8
+HTTP /static/images/dusk.svg 200 image/svg+xml
+HTTP /static/images/mark.svg 200 image/svg+xml
+HTTP /static/images/cover.svg 200 image/svg+xml
+HTTP /static/js/api.js 200 text/javascript; charset=utf-8
+HTTP /static/js/auth.js 200 text/javascript; charset=utf-8
+HTTP /static/js/catalog.js 200 text/javascript; charset=utf-8
+HTTP /static/js/community.js 200 text/javascript; charset=utf-8
+HTTP /static/js/site.js 200 text/javascript; charset=utf-8
+HTTP /static/js/ui.js 200 text/javascript; charset=utf-8
+HTTP /movies 200 application/json
+HTTP /movies/1 200 application/json
+HTTP /tags 200 application/json
+HTTP /openapi.json 200 application/json
+PASSED
+tests/test_frontend.py::test_browser Browser 159.0.4402.55 write
+PASS pagination 12 + 1
+PASS guest search, empty, filter, chart, protected access
+resource notice Failed to load resource: the server responded with a status of 409 (Conflict) http://127.0.0.1:60530/auth/register
+resource notice Failed to load resource: the server responded with a status of 401 (Unauthorized) http://127.0.0.1:60530/auth/login
+resource notice Failed to load resource: the server responded with a status of 401 (Unauthorized) http://127.0.0.1:60530/auth/login
+PASS register, duplicate, invalid password, two sessions
+PASS states, rating create/edit, chart, XSS plain text, review edit
+PASS likes reload, unlike, follow, activity, profile
+resource notice Failed to load resource: the server responded with a status of 409 (Conflict) http://127.0.0.1:60530/lists/26/items
+PASS list create/edit/add/duplicate, recommendation, owner UI
+resource notice Failed to load resource: the server responded with a status of 403 (Forbidden) http://127.0.0.1:60530/lists/26
+resource notice Failed to load resource: the server responded with a status of 409 (Conflict) http://127.0.0.1:60530/movies/554/rating
+resource notice Failed to load resource: the server responded with a status of 422 (Unprocessable Content) http://127.0.0.1:60530/movies/554/rating
+resource notice Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:60530/movies/-1/reviews
+resource notice Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:60530/lists/-1
+PASS real HTTP 403/409/422/404/404
+PASS deletes, unfollow, logout, public profile
+resource notice Failed to load resource: net::ERR_FAILED http://127.0.0.1:60530/movies
+PASS failed request and retry
+PASS layout 1366
+PASS layout 768
+PASS layout 390
+JS errors 0
+DELETE /lists/-1 404
+DELETE /lists/26 204
+DELETE /lists/26/items/554 204
+DELETE /movies/554/rating 204
+DELETE /movies/554/status 204
+DELETE /reviews/60 204
+DELETE /reviews/60/likes 204
+DELETE /users/257/follow 204
+GET /lists/26 200
+GET /me 200
+GET /me/activity 200
+GET /me/followers 200
+GET /me/following 200
+GET /me/liked-reviews 200
+GET /me/lists 200
+GET /me/records 200
+GET /movies 200
+GET /movies/554 200
+GET /movies/554/rating 200
+GET /movies/554/reviews 200
+GET /movies/554/stats 200
+GET /movies/554/status 200
+GET /movies/555 200
+GET /movies/556 200
+GET /movies/557 200
+GET /movies/558 200
+GET /movies/559 200
+GET /movies/560 200
+GET /movies/561 200
+GET /movies/562 200
+GET /movies/563 200
+GET /movies/564 200
+GET /movies/565 200
+GET /movies/566 200
+GET /rankings 200
+GET /reviews/60/likes 200
+GET /tags 200
+GET /users/257 200
+GET /users/257/counts 200
+GET /users/257/lists 200
+PATCH /lists/26/items/554 200
+PATCH /reviews/60 200
+POST /auth/login 200
+POST /auth/login 401
+POST /auth/logout 204
+POST /auth/register 201
+POST /auth/register 409
+POST /lists 201
+POST /lists/26/items 201
+POST /lists/26/items 409
+POST /movies/-1/reviews 404
+POST /movies/554/rating 201
+POST /movies/554/rating 409
+POST /movies/554/reviews 201
+POST /reviews/60/likes 201
+POST /users/257/follow 201
+PUT /lists/26 200
+PUT /lists/26 403
+PUT /movies/554/rating 200
+PUT /movies/554/rating 422
+PUT /movies/554/status 200
+browser errors []
+PASSED
+tests/test_manual_import.py::Validation::test_duplicate_ids_and_credits PASSED
+tests/test_manual_import.py::Validation::test_invalid_inputs SUBPASSED(key='synopsis', value=None)
+tests/test_manual_import.py::Validation::test_invalid_inputs SUBPASSED(key='title', value=' ')
+tests/test_manual_import.py::Validation::test_invalid_inputs SUBPASSED(key='release_year', value=0)
+tests/test_manual_import.py::Validation::test_invalid_inputs SUBPASSED(key='source_score', value='NaN')
+tests/test_manual_import.py::Validation::test_invalid_inputs SUBPASSED(key='source_score', value=11)
+tests/test_manual_import.py::Validation::test_invalid_inputs SUBPASSED(key='source_score', value='0.001')
+tests/test_manual_import.py::Validation::test_invalid_inputs SUBPASSED(key='vote_count', value=0)
+tests/test_manual_import.py::Validation::test_invalid_inputs SUBPASSED(key='vote_count', value=-1)
+tests/test_manual_import.py::Validation::test_invalid_inputs SUBPASSED(key='people', value=[])
+tests/test_manual_import.py::Validation::test_invalid_inputs SUBPASSED(key='tags', value=['x', 'x'])
+tests/test_manual_import.py::Validation::test_invalid_inputs SUBPASSED(key='field_sources', value={})
+tests/test_manual_import.py::Validation::test_invalid_inputs SUBPASSED(key='ratings', value=[])
+tests/test_manual_import.py::Validation::test_invalid_inputs SUBPASSED(key='reviews', value=[])
+tests/test_manual_import.py::Validation::test_invalid_inputs PASSED
+tests/test_manual_import.py::Validation::test_template_and_unverified_candidates SUBPASSED(path=WindowsPath('./data/manual/movie_template.json'))
+tests/test_manual_import.py::Validation::test_template_and_unverified_candidates SUBPASSED(path=WindowsPath('./data/processed/20261211T093725Z.json'))
+tests/test_manual_import.py::Validation::test_template_and_unverified_candidates PASSED
+tests/test_manual_import.py::TempImport::test_cross_movie_conflict_rolls_back_prior_writes PASSED
+tests/test_manual_import.py::TempImport::test_first_import_and_isolation PASSED
+tests/test_manual_import.py::TempImport::test_invalid_batch_before_write PASSED
+tests/test_manual_import.py::TempImport::test_repeat_import PASSED
+tests/test_wikidata_batch.py::Batch::test_resume_and_stop {"start": "2026-12-13T03:24:56.381955+00:00", "seeds": 6, "cached": 0, "fetched": 1, "matched": ["1"], "missing": ["2", "3", "4", "5"], "restricted": false, "errors": [{"batch": ["6"], "error": "offline fixture"}]}
+{"start": "2026-12-13T03:24:56.395237+00:00", "seeds": 6, "cached": 1, "fetched": 0, "matched": ["1"], "missing": ["2", "3", "4", "5"], "restricted": true, "errors": [{"batch": ["6"], "error": "HTTP Error 429: fixture"}]}
+PASSED
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  .\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: .\benchmarks\results\r1\regression.xml -
+============= 40 passed, 1 warning, 15 subtests passed in 37.35s ==============

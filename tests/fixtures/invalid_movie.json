@@ -1,0 +1,50 @@
+[
+  {
+    "source_id": null,
+    "title": null,
+    "source_url": null,
+    "release_date": null,
+    "release_year": null,
+    "synopsis": null,
+    "people": [
+      {
+        "credit_role": "director",
+        "name": null,
+        "source_person_id": null,
+        "billing_order": null
+      },
+      {
+        "credit_role": "actor",
+        "name": null,
+        "source_person_id": null,
+        "billing_order": null
+      }
+    ],
+    "tags": [],
+    "source_score": null,
+    "vote_count": null,
+    "captured_at": null,
+    "external_reviews": [
+      {
+        "source_review_id": null,
+        "source_url": null,
+        "content": null,
+        "author_name": null,
+        "published_at": null
+      }
+    ],
+    "verified_on": null,
+    "field_sources": {
+      "source_id": null,
+      "title": null,
+      "release_date": null,
+      "release_year": null,
+      "synopsis": null,
+      "people": null,
+      "tags": null,
+      "source_score": null,
+      "vote_count": null,
+      "external_reviews": null
+    }
+  }
+]

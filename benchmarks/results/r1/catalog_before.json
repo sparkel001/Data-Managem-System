@@ -1,0 +1,824 @@
+{
+  "columns": [
+    [
+      "external_reviews",
+      "id",
+      "bigint",
+      true,
+      "a",
+      null
+    ],
+    [
+      "external_reviews",
+      "movie_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "external_reviews",
+      "source_review_id",
+      "text",
+      false,
+      "",
+      null
+    ],
+    [
+      "external_reviews",
+      "source_url",
+      "text",
+      false,
+      "",
+      null
+    ],
+    [
+      "external_reviews",
+      "author_name",
+      "text",
+      false,
+      "",
+      null
+    ],
+    [
+      "external_reviews",
+      "content",
+      "text",
+      true,
+      "",
+      null
+    ],
+    [
+      "external_reviews",
+      "published_at",
+      "timestamp with time zone",
+      false,
+      "",
+      null
+    ],
+    [
+      "follows",
+      "follower_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "follows",
+      "followee_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "follows",
+      "created_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "CURRENT_TIMESTAMP"
+    ],
+    [
+      "list_items",
+      "list_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "list_items",
+      "movie_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "list_items",
+      "recommendation",
+      "text",
+      false,
+      "",
+      null
+    ],
+    [
+      "list_items",
+      "added_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "CURRENT_TIMESTAMP"
+    ],
+    [
+      "lists",
+      "id",
+      "bigint",
+      true,
+      "a",
+      null
+    ],
+    [
+      "lists",
+      "user_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "lists",
+      "title",
+      "text",
+      true,
+      "",
+      null
+    ],
+    [
+      "lists",
+      "description",
+      "text",
+      false,
+      "",
+      null
+    ],
+    [
+      "lists",
+      "created_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "CURRENT_TIMESTAMP"
+    ],
+    [
+      "movie_credits",
+      "movie_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "movie_credits",
+      "person_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "movie_credits",
+      "credit_role",
+      "text",
+      true,
+      "",
+      null
+    ],
+    [
+      "movie_credits",
+      "billing_order",
+      "integer",
+      false,
+      "",
+      null
+    ],
+    [
+      "movie_tags",
+      "movie_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "movie_tags",
+      "tag_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "movies",
+      "id",
+      "bigint",
+      true,
+      "a",
+      null
+    ],
+    [
+      "movies",
+      "source_id",
+      "text",
+      false,
+      "",
+      null
+    ],
+    [
+      "movies",
+      "title",
+      "text",
+      true,
+      "",
+      null
+    ],
+    [
+      "movies",
+      "original_title",
+      "text",
+      false,
+      "",
+      null
+    ],
+    [
+      "movies",
+      "release_year",
+      "integer",
+      true,
+      "",
+      null
+    ],
+    [
+      "movies",
+      "synopsis",
+      "text",
+      true,
+      "",
+      null
+    ],
+    [
+      "movies",
+      "poster_url",
+      "text",
+      false,
+      "",
+      null
+    ],
+    [
+      "people",
+      "id",
+      "bigint",
+      true,
+      "a",
+      null
+    ],
+    [
+      "people",
+      "name",
+      "text",
+      true,
+      "",
+      null
+    ],
+    [
+      "people",
+      "source_person_id",
+      "text",
+      false,
+      "",
+      null
+    ],
+    [
+      "ratings",
+      "user_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "ratings",
+      "movie_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "ratings",
+      "stars",
+      "smallint",
+      true,
+      "",
+      null
+    ],
+    [
+      "ratings",
+      "created_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "CURRENT_TIMESTAMP"
+    ],
+    [
+      "ratings",
+      "updated_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "CURRENT_TIMESTAMP"
+    ],
+    [
+      "review_likes",
+      "review_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "review_likes",
+      "user_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "review_likes",
+      "created_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "CURRENT_TIMESTAMP"
+    ],
+    [
+      "reviews",
+      "id",
+      "bigint",
+      true,
+      "a",
+      null
+    ],
+    [
+      "reviews",
+      "user_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "reviews",
+      "movie_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "reviews",
+      "content",
+      "text",
+      true,
+      "",
+      null
+    ],
+    [
+      "reviews",
+      "created_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "CURRENT_TIMESTAMP"
+    ],
+    [
+      "reviews",
+      "updated_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "CURRENT_TIMESTAMP"
+    ],
+    [
+      "source_movie_stats",
+      "movie_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "source_movie_stats",
+      "source_score",
+      "numeric(4,2)",
+      false,
+      "",
+      null
+    ],
+    [
+      "source_movie_stats",
+      "vote_count",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "source_movie_stats",
+      "captured_at",
+      "timestamp with time zone",
+      true,
+      "",
+      null
+    ],
+    [
+      "tags",
+      "id",
+      "bigint",
+      true,
+      "a",
+      null
+    ],
+    [
+      "tags",
+      "name",
+      "text",
+      true,
+      "",
+      null
+    ],
+    [
+      "user_movie_status",
+      "user_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "user_movie_status",
+      "movie_id",
+      "bigint",
+      true,
+      "",
+      null
+    ],
+    [
+      "user_movie_status",
+      "status",
+      "text",
+      true,
+      "",
+      null
+    ],
+    [
+      "user_movie_status",
+      "updated_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "CURRENT_TIMESTAMP"
+    ],
+    [
+      "users",
+      "id",
+      "bigint",
+      true,
+      "a",
+      null
+    ],
+    [
+      "users",
+      "username",
+      "text",
+      true,
+      "",
+      null
+    ],
+    [
+      "users",
+      "nickname",
+      "text",
+      true,
+      "",
+      null
+    ],
+    [
+      "users",
+      "password_hash",
+      "text",
+      true,
+      "",
+      null
+    ],
+    [
+      "users",
+      "created_at",
+      "timestamp with time zone",
+      true,
+      "",
+      "CURRENT_TIMESTAMP"
+    ]
+  ],
+  "keys": [
+    [
+      "external_reviews_content_check",
+      "CHECK ((content ~ '[^[:space:]]'::text))"
+    ],
+    [
+      "external_reviews_movie_id_fkey",
+      "FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE"
+    ],
+    [
+      "external_reviews_pkey",
+      "PRIMARY KEY (id)"
+    ],
+    [
+      "external_reviews_source_review_id_key",
+      "UNIQUE (source_review_id)"
+    ],
+    [
+      "follows_check",
+      "CHECK ((follower_id <> followee_id))"
+    ],
+    [
+      "follows_followee_id_fkey",
+      "FOREIGN KEY (followee_id) REFERENCES users(id) ON DELETE CASCADE"
+    ],
+    [
+      "follows_follower_id_fkey",
+      "FOREIGN KEY (follower_id) REFERENCES users(id) ON DELETE CASCADE"
+    ],
+    [
+      "follows_pkey",
+      "PRIMARY KEY (follower_id, followee_id)"
+    ],
+    [
+      "list_items_list_id_fkey",
+      "FOREIGN KEY (list_id) REFERENCES lists(id) ON DELETE CASCADE"
+    ],
+    [
+      "list_items_movie_id_fkey",
+      "FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE"
+    ],
+    [
+      "list_items_pkey",
+      "PRIMARY KEY (list_id, movie_id)"
+    ],
+    [
+      "lists_pkey",
+      "PRIMARY KEY (id)"
+    ],
+    [
+      "lists_title_check",
+      "CHECK ((title ~ '[^[:space:]]'::text))"
+    ],
+    [
+      "lists_user_id_fkey",
+      "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    ],
+    [
+      "movie_credits_billing_order_check",
+      "CHECK ((billing_order > 0))"
+    ],
+    [
+      "movie_credits_credit_role_check",
+      "CHECK ((credit_role = ANY (ARRAY['director'::text, 'actor'::text])))"
+    ],
+    [
+      "movie_credits_movie_id_fkey",
+      "FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE"
+    ],
+    [
+      "movie_credits_person_id_fkey",
+      "FOREIGN KEY (person_id) REFERENCES people(id) ON DELETE RESTRICT"
+    ],
+    [
+      "movie_credits_pkey",
+      "PRIMARY KEY (movie_id, person_id, credit_role)"
+    ],
+    [
+      "movie_tags_movie_id_fkey",
+      "FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE"
+    ],
+    [
+      "movie_tags_pkey",
+      "PRIMARY KEY (movie_id, tag_id)"
+    ],
+    [
+      "movie_tags_tag_id_fkey",
+      "FOREIGN KEY (tag_id) REFERENCES tags(id) ON DELETE RESTRICT"
+    ],
+    [
+      "movies_pkey",
+      "PRIMARY KEY (id)"
+    ],
+    [
+      "movies_release_year_check",
+      "CHECK (((release_year >= 1) AND (release_year <= 9999)))"
+    ],
+    [
+      "movies_source_id_key",
+      "UNIQUE (source_id)"
+    ],
+    [
+      "movies_synopsis_check",
+      "CHECK ((synopsis ~ '[^[:space:]]'::text))"
+    ],
+    [
+      "movies_title_check",
+      "CHECK ((title ~ '[^[:space:]]'::text))"
+    ],
+    [
+      "people_name_check",
+      "CHECK ((name ~ '[^[:space:]]'::text))"
+    ],
+    [
+      "people_pkey",
+      "PRIMARY KEY (id)"
+    ],
+    [
+      "people_source_person_id_key",
+      "UNIQUE (source_person_id)"
+    ],
+    [
+      "ratings_movie_id_fkey",
+      "FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE"
+    ],
+    [
+      "ratings_pkey",
+      "PRIMARY KEY (user_id, movie_id)"
+    ],
+    [
+      "ratings_stars_check",
+      "CHECK (((stars >= 1) AND (stars <= 5)))"
+    ],
+    [
+      "ratings_user_id_fkey",
+      "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    ],
+    [
+      "review_likes_pkey",
+      "PRIMARY KEY (review_id, user_id)"
+    ],
+    [
+      "review_likes_review_id_fkey",
+      "FOREIGN KEY (review_id) REFERENCES reviews(id) ON DELETE CASCADE"
+    ],
+    [
+      "review_likes_user_id_fkey",
+      "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    ],
+    [
+      "reviews_content_check",
+      "CHECK ((content ~ '[^[:space:]]'::text))"
+    ],
+    [
+      "reviews_movie_id_fkey",
+      "FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE"
+    ],
+    [
+      "reviews_pkey",
+      "PRIMARY KEY (id)"
+    ],
+    [
+      "reviews_user_id_fkey",
+      "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    ],
+    [
+      "source_movie_stats_check",
+      "CHECK (((vote_count > 0) OR (source_score IS NULL)))"
+    ],
+    [
+      "source_movie_stats_movie_id_fkey",
+      "FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE"
+    ],
+    [
+      "source_movie_stats_pkey",
+      "PRIMARY KEY (movie_id)"
+    ],
+    [
+      "source_movie_stats_source_score_check",
+      "CHECK (((source_score >= (0)::numeric) AND (source_score <= (10)::numeric)))"
+    ],
+    [
+      "source_movie_stats_vote_count_check",
+      "CHECK ((vote_count >= 0))"
+    ],
+    [
+      "tags_name_check",
+      "CHECK ((name ~ '[^[:space:]]'::text))"
+    ],
+    [
+      "tags_name_key",
+      "UNIQUE (name)"
+    ],
+    [
+      "tags_pkey",
+      "PRIMARY KEY (id)"
+    ],
+    [
+      "user_movie_status_movie_id_fkey",
+      "FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE"
+    ],
+    [
+      "user_movie_status_pkey",
+      "PRIMARY KEY (user_id, movie_id)"
+    ],
+    [
+      "user_movie_status_status_check",
+      "CHECK ((status = ANY (ARRAY['want_to_watch'::text, 'watching'::text, 'watched'::text])))"
+    ],
+    [
+      "user_movie_status_user_id_fkey",
+      "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    ],
+    [
+      "users_nickname_check",
+      "CHECK ((nickname ~ '[^[:space:]]'::text))"
+    ],
+    [
+      "users_password_hash_check",
+      "CHECK ((password_hash ~ '[^[:space:]]'::text))"
+    ],
+    [
+      "users_pkey",
+      "PRIMARY KEY (id)"
+    ],
+    [
+      "users_username_check",
+      "CHECK ((username ~ '^[^[:space:]]+$'::text))"
+    ]
+  ],
+  "indexes": [
+    [
+      "CREATE INDEX ix_external_reviews_movie_id ON public.external_reviews USING btree (movie_id, published_at DESC NULLS LAST)"
+    ],
+    [
+      "CREATE INDEX ix_follows_followee_id ON public.follows USING btree (followee_id)"
+    ],
+    [
+      "CREATE INDEX ix_list_items_movie_id ON public.list_items USING btree (movie_id)"
+    ],
+    [
+      "CREATE INDEX ix_lists_user_id ON public.lists USING btree (user_id, created_at DESC)"
+    ],
+    [
+      "CREATE INDEX ix_movie_credits_person_id ON public.movie_credits USING btree (person_id, movie_id)"
+    ],
+    [
+      "CREATE INDEX ix_movie_tags_tag_id ON public.movie_tags USING btree (tag_id, movie_id)"
+    ],
+    [
+      "CREATE INDEX ix_movies_title ON public.movies USING gin (title gin_trgm_ops)"
+    ],
+    [
+      "CREATE INDEX ix_ratings_movie_id ON public.ratings USING btree (movie_id, stars)"
+    ],
+    [
+      "CREATE INDEX ix_ratings_user_id ON public.ratings USING btree (user_id, created_at DESC)"
+    ],
+    [
+      "CREATE INDEX ix_review_likes_user_id ON public.review_likes USING btree (user_id)"
+    ],
+    [
+      "CREATE INDEX ix_reviews_movie_id ON public.reviews USING btree (movie_id, created_at DESC)"
+    ],
+    [
+      "CREATE INDEX ix_reviews_user_id ON public.reviews USING btree (user_id, created_at DESC)"
+    ],
+    [
+      "CREATE INDEX ix_user_movie_status_movie_id ON public.user_movie_status USING btree (movie_id)"
+    ],
+    [
+      "CREATE INDEX ix_user_movie_status_user_id ON public.user_movie_status USING btree (user_id, status, updated_at DESC)"
+    ],
+    [
+      "CREATE UNIQUE INDEX uq_users_username_ci ON public.users USING btree (lower(username))"
+    ]
+  ],
+  "triggers": [
+    [
+      "CREATE TRIGGER ratings_touch BEFORE UPDATE ON public.ratings FOR EACH ROW EXECUTE FUNCTION touch_updated_at()"
+    ],
+    [
+      "CREATE TRIGGER review_likes_guard BEFORE INSERT OR UPDATE ON public.review_likes FOR EACH ROW EXECUTE FUNCTION guard_review_like()"
+    ],
+    [
+      "CREATE TRIGGER reviews_author_guard BEFORE UPDATE ON public.reviews FOR EACH ROW EXECUTE FUNCTION guard_review_author()"
+    ],
+    [
+      "CREATE TRIGGER reviews_touch BEFORE UPDATE ON public.reviews FOR EACH ROW EXECUTE FUNCTION touch_updated_at()"
+    ],
+    [
+      "CREATE TRIGGER status_touch BEFORE UPDATE ON public.user_movie_status FOR EACH ROW EXECUTE FUNCTION touch_updated_at()"
+    ]
+  ],
+  "views": [
+    [
+      "v_following_activity",
+      " SELECT f.follower_id AS viewer_id,\n    r.user_id AS actor_id,\n    r.movie_id,\n    'rating'::text AS activity_type,\n    r.created_at AS activity_at,\n    r.stars,\n    NULL::bigint AS review_id,\n    NULL::text AS content\n   FROM (follows f\n     JOIN ratings r ON ((r.user_id = f.followee_id)))\nUNION ALL\n SELECT f.follower_id AS viewer_id,\n    c.user_id AS actor_id,\n    c.movie_id,\n    'review'::text AS activity_type,\n    c.created_at AS activity_at,\n    NULL::smallint AS stars,\n    c.id AS review_id,\n    c.content\n   FROM (follows f\n     JOIN reviews c ON ((c.user_id = f.followee_id)));"
+    ],
+    [
+      "v_movie_rating_stats",
+      " SELECT m.id AS movie_id,\n    avg(r.stars) AS avg_rating,\n    count(r.stars) AS rating_count,\n    count(*) FILTER (WHERE (r.stars = 1)) AS star_1_count,\n    count(*) FILTER (WHERE (r.stars = 2)) AS star_2_count,\n    count(*) FILTER (WHERE (r.stars = 3)) AS star_3_count,\n    count(*) FILTER (WHERE (r.stars = 4)) AS star_4_count,\n    count(*) FILTER (WHERE (r.stars = 5)) AS star_5_count\n   FROM (movies m\n     LEFT JOIN ratings r ON ((r.movie_id = m.id)))\n  GROUP BY m.id;"
+    ],
+    [
+      "v_review_like_counts",
+      " SELECT r.id AS review_id,\n    count(l.user_id) AS like_count\n   FROM (reviews r\n     LEFT JOIN review_likes l ON ((l.review_id = r.id)))\n  GROUP BY r.id;"
+    ]
+  ]
+}

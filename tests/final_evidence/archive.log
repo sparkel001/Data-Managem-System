@@ -1,0 +1,26 @@
+No broken requirements found.
+Seed checked: 1 SHA256 4127e47e62b5c2ffb74a0c4e18f6626c1d24f392e7da1181457abf694ff7cc04
+Verified credit groups and redirects 78 142
+Archive film and person metadata 250 380
+Initialized 18 tables, public schema: {'columns': 74, 'keys': 63, 'indexes': 17, 'triggers': 5, 'views': 3} role fn_filmnote_final_fnr_pga25a movies 250
+No broken requirements found.
+Edge 159.0.4402.55 GET 250 details + decoded WebP and SHA256 250
+PASS archive region, runtime and foreign credit
+PASS 1366 pages 15/15/10, multi-tag, title, external date, original review link, poster
+PASS 390 pages 15/15/10, multi-tag, title, external date, original review link, poster
+PASS no offsite requests, no JS exceptions
+PASS guest: public pages, no automatic private requests, 10 private reads and 4 writes blocked
+PASS Edge demo and ordinary: isolated records, statistics, 4 ownership denials, logout and no JS errors
+constraints {'c': 23, 'f': 20, 'p': 16, 'u': 4}
+tables columns indexes triggers views [16, 74, 17, 5, 3]
+movies unique people credits tags links snapshots external dates (250, 250, 2750, 2892, 27, 740, 250, 2, 249)
+PASS complete film, credits, tags, score, original reviews and times 2
+PASS 18 tables, 81 columns, 22 foreign keys
+PASS archive identities, coverage, sample comments 2
+PASS PostgreSQL sessions and role restrictions
+PASS stats, suggestions, sort, recommendations
+PASS 45 OpenAPI operations enumerated, search, accounts, rating, status, review, like, list, follow, logout
+PASS restart preserves valid session, revoked tokens denied
+PASS restart persistence and feed
+PASS demo seed, repeat, verify {'users': 24, 'ratings': 2164, 'reviews': 257, 'user_movie_status': 2581, 'lists': 26, 'list_items': 108, 'follows': 155, 'review_likes': 620} rated films 229
+PASS demo cleanup rollback and commit, movie and ordinary data unchanged
